@@ -1,0 +1,277 @@
+{
+  "fileversion": 2,
+  "actions": {
+    "rw1_c_master_next": {
+      "order": 6.0,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.master(1) end",
+      "title": "Console: MASTER switch up",
+      "desc": "P0 everything off, P1 power on (car cannot move), P2 ready to drive"
+    },
+    "rw1_c_master_prev": {
+      "order": 6.01,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.master(-1) end",
+      "title": "Console: MASTER switch down",
+      "desc": "P0 everything off, P1 power on (car cannot move), P2 ready to drive"
+    },
+    "rw1_c_battery": {
+      "order": 6.02,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.press('batt') end",
+      "title": "Console: BATT",
+      "desc": "12 V battery switch. Off cuts everything"
+    },
+    "rw1_c_pitmode": {
+      "order": 6.03,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.hold('pitm', true) end",
+      "onUp": "local c = controller.getController('rw1_console') if c then c.hold('pitm', false) end",
+      "title": "Console: PIT MODE",
+      "desc": "Pit stop mode: PIT page on the display, hybrid high voltage off. Car stopped or slow"
+    },
+    "rw1_c_lights_next": {
+      "order": 6.04,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.turn('lights', 1) end",
+      "title": "Console: LIGHTS next",
+      "desc": "Headlights: off, low beam, high beam"
+    },
+    "rw1_c_lights_prev": {
+      "order": 6.05,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.turn('lights', -1) end",
+      "title": "Console: LIGHTS previous",
+      "desc": "Headlights: off, low beam, high beam"
+    },
+    "rw1_c_wiper_next": {
+      "order": 6.06,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.turn('wiper', 1) end",
+      "title": "Console: WIPER next",
+      "desc": "Windscreen wiper: off, intermittent, slow, fast"
+    },
+    "rw1_c_wiper_prev": {
+      "order": 6.07,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.turn('wiper', -1) end",
+      "title": "Console: WIPER previous",
+      "desc": "Windscreen wiper: off, intermittent, slow, fast"
+    },
+    "rw1_c_fan_next": {
+      "order": 6.08,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.turn('fan', 1) end",
+      "title": "Console: FAN next",
+      "desc": "Cockpit ventilation: off, 1, 2, 3"
+    },
+    "rw1_c_fan_prev": {
+      "order": 6.09,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.turn('fan', -1) end",
+      "title": "Console: FAN previous",
+      "desc": "Cockpit ventilation: off, 1, 2, 3"
+    },
+    "rw1_c_bright_next": {
+      "order": 6.1,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.turn('bright', 1) end",
+      "title": "Console: BRIGHT next",
+      "desc": "Steering wheel display brightness, 1 to 5"
+    },
+    "rw1_c_bright_prev": {
+      "order": 6.11,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.turn('bright', -1) end",
+      "title": "Console: BRIGHT previous",
+      "desc": "Steering wheel display brightness, 1 to 5"
+    },
+    "rw1_c_warmup": {
+      "order": 6.12,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.hold('warm', true) end",
+      "onUp": "local c = controller.getController('rw1_console') if c then c.hold('warm', false) end",
+      "title": "Console: WARM-UP",
+      "desc": "Car stopped: garage warm-up. Car moving: formation lap. Same as the WARM-UP key"
+    },
+    "rw1_c_rain": {
+      "order": 6.13,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.hold('rain', true) end",
+      "onUp": "local c = controller.getController('rw1_console') if c then c.hold('rain', false) end",
+      "title": "Console: RAIN light",
+      "desc": "Rear rain lights"
+    },
+    "rw1_c_hazard": {
+      "order": 6.14,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.hold('haz', true) end",
+      "onUp": "local c = controller.getController('rw1_console') if c then c.hold('haz', false) end",
+      "title": "Console: HAZARD",
+      "desc": "Hazard lights"
+    },
+    "rw1_c_turnL": {
+      "order": 6.15,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.hold('tl', true) end",
+      "onUp": "local c = controller.getController('rw1_console') if c then c.hold('tl', false) end",
+      "title": "Console: TURN left",
+      "desc": "Left turn signal. Also a small button behind the steering wheel"
+    },
+    "rw1_c_turnR": {
+      "order": 6.16,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.hold('tr', true) end",
+      "onUp": "local c = controller.getController('rw1_console') if c then c.hold('tr', false) end",
+      "title": "Console: TURN right",
+      "desc": "Right turn signal. Also a small button behind the steering wheel"
+    },
+    "rw1_c_arbF_up": {
+      "order": 6.17,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.arb('arbF', 1) end",
+      "title": "Console: ARB F stiffer",
+      "desc": "Anti-roll bar lever, 1 (soft) to 6 (stiff)"
+    },
+    "rw1_c_arbF_down": {
+      "order": 6.18,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.arb('arbF', -1) end",
+      "title": "Console: ARB F softer",
+      "desc": "Anti-roll bar lever, 1 (soft) to 6 (stiff)"
+    },
+    "rw1_c_arbR_up": {
+      "order": 6.19,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.arb('arbR', 1) end",
+      "title": "Console: ARB R stiffer",
+      "desc": "Anti-roll bar lever, 1 (soft) to 6 (stiff)"
+    },
+    "rw1_c_arbR_down": {
+      "order": 6.2,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.arb('arbR', -1) end",
+      "title": "Console: ARB R softer",
+      "desc": "Anti-roll bar lever, 1 (soft) to 6 (stiff)"
+    },
+    "rw1_c_wipe": {
+      "order": 6.21,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.hold('wipe', true) end",
+      "onUp": "local c = controller.getController('rw1_console') if c then c.hold('wipe', false) end",
+      "title": "Console: 1 WIPE",
+      "desc": "One wiper sweep, or keep it pressed"
+    },
+    "rw1_c_night": {
+      "order": 6.22,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.hold('night', true) end",
+      "onUp": "local c = controller.getController('rw1_console') if c then c.hold('night', false) end",
+      "title": "Console: NIGHT",
+      "desc": "Turns off the idle lighting of the console keys"
+    },
+    "rw1_c_jack": {
+      "order": 6.23,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.hold('jack', true) end",
+      "onUp": "local c = controller.getController('rw1_console') if c then c.hold('jack', false) end",
+      "title": "Console: JACKS",
+      "desc": "Air jacks up or down. Car stopped, PIT limiter on"
+    },
+    "rw1_c_chg": {
+      "order": 6.24,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.hold('chg', true) end",
+      "onUp": "local c = controller.getController('rw1_console') if c then c.hold('chg', false) end",
+      "title": "Console: CHARGE",
+      "desc": "Garage charger for both batteries. Car stopped"
+    },
+    "rw1_c_p1": {
+      "order": 6.25,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.hold('p1', true) end",
+      "onUp": "local c = controller.getController('rw1_console') if c then c.hold('p1', false) end",
+      "title": "Console: RACE page",
+      "desc": "Opens this page on the steering wheel display"
+    },
+    "rw1_c_p3": {
+      "order": 6.26,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.hold('p3', true) end",
+      "onUp": "local c = controller.getController('rw1_console') if c then c.hold('p3', false) end",
+      "title": "Console: HYBRID page",
+      "desc": "Opens this page on the steering wheel display"
+    },
+    "rw1_c_p4": {
+      "order": 6.27,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.hold('p4', true) end",
+      "onUp": "local c = controller.getController('rw1_console') if c then c.hold('p4', false) end",
+      "title": "Console: TYRES & BRAKES page",
+      "desc": "Opens this page on the steering wheel display"
+    },
+    "rw1_c_p5": {
+      "order": 6.28,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.hold('p5', true) end",
+      "onUp": "local c = controller.getController('rw1_console') if c then c.hold('p5', false) end",
+      "title": "Console: ENGINE page",
+      "desc": "Opens this page on the steering wheel display"
+    },
+    "rw1_c_p6": {
+      "order": 6.29,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.hold('p6', true) end",
+      "onUp": "local c = controller.getController('rw1_console') if c then c.hold('p6', false) end",
+      "title": "Console: SETUP page",
+      "desc": "Opens this page on the steering wheel display"
+    },
+    "rw1_c_p7": {
+      "order": 6.3,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.hold('p7', true) end",
+      "onUp": "local c = controller.getController('rw1_console') if c then c.hold('p7', false) end",
+      "title": "Console: PIT page",
+      "desc": "Opens this page on the steering wheel display"
+    },
+    "rw1_c_p8": {
+      "order": 6.31,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.hold('p8', true) end",
+      "onUp": "local c = controller.getController('rw1_console') if c then c.hold('p8', false) end",
+      "title": "Console: SYSTEMS page",
+      "desc": "Opens this page on the steering wheel display"
+    },
+    "rw1_c_p9": {
+      "order": 6.32,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.hold('p9', true) end",
+      "onUp": "local c = controller.getController('rw1_console') if c then c.hold('p9', false) end",
+      "title": "Console: FAULTS page",
+      "desc": "Opens this page on the steering wheel display. Flashes when a fault is active"
+    },
+    "rw1_c_lim": {
+      "order": 6.33,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.hold('lim', true) end",
+      "onUp": "local c = controller.getController('rw1_console') if c then c.hold('lim', false) end",
+      "title": "Console: PIT LIM",
+      "desc": "Pit limiter, backup of the PIT button"
+    },
+    "rw1_c_fcy": {
+      "order": 6.34,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.hold('fcy', true) end",
+      "onUp": "local c = controller.getController('rw1_console') if c then c.hold('fcy', false) end",
+      "title": "Console: FCY",
+      "desc": "Full Course Yellow limiter, backup of the FCY button"
+    },
+    "rw1_c_neu": {
+      "order": 6.35,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.hold('neu', true) end",
+      "onUp": "local c = controller.getController('rw1_console') if c then c.hold('neu', false) end",
+      "title": "Console: NEUTRAL",
+      "desc": "Neutral, backup of the N button"
+    },
+    "rw1_c_rad": {
+      "order": 6.36,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.hold('rad', true) end",
+      "onUp": "local c = controller.getController('rw1_console') if c then c.hold('rad', false) end",
+      "title": "Console: RADIO",
+      "desc": "Radio, backup of the RAD button"
+    },
+    "rw1_c_form": {
+      "order": 6.37,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.hold('form', true) end",
+      "onUp": "local c = controller.getController('rw1_console') if c then c.hold('form', false) end",
+      "title": "Console: FORM LAP",
+      "desc": "Formation lap: brake and battery warm-up while driving"
+    },
+    "rw1_c_log": {
+      "order": 6.38,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.hold('log', true) end",
+      "onUp": "local c = controller.getController('rw1_console') if c then c.hold('log', false) end",
+      "title": "Console: LOG",
+      "desc": "Saves a data marker in the log"
+    },
+    "rw1_c_lap": {
+      "order": 6.39,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.hold('lap', true) end",
+      "onUp": "local c = controller.getController('rw1_console') if c then c.hold('lap', false) end",
+      "title": "Console: LAP SET",
+      "desc": "Sets the timing line where the car is"
+    },
+    "rw1_c_dash": {
+      "order": 6.4,
+      "onDown": "local c = controller.getController('rw1_console') if c then c.hold('dash', true) end",
+      "onUp": "local c = controller.getController('rw1_console') if c then c.hold('dash', false) end",
+      "title": "Console: DASH RST",
+      "desc": "Restarts the steering wheel display"
+    }
+  }
+}

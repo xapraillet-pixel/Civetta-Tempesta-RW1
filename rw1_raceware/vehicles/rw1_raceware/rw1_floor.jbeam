@@ -1,0 +1,14 @@
+{
+//RW1 v44 - FOND PLAT SOUS LA CELLULE ET PATIN (ecrit par Outils/fond_model.py). Visuel, sans noeuds.
+"rw1_floor": {
+    "information":{"authors":"Raceware","name":"RW1 Flat Floor & Skid Block","value":9800,},
+    "slotType" : "rw1_floor",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["rw1_floor_panel", ["rw1_cell"]],
+        ["rw1_floor_skid_F", ["rw1_cell"]],
+        ["rw1_floor_skid_M", ["rw1_cell"]],
+        ["rw1_floor_skid_R", ["rw1_rfloor"]],
+    ],
+},
+}

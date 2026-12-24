@@ -1,0 +1,48 @@
+{
+  "fileversion": 2,
+  "actions": {
+    "rw1_ksw_L": {
+      "order": 1.0,
+      "onDown": "local c = controller.getController('rw1_fire') if c then c.kill('L', true) end",
+      "onUp": "local c = controller.getController('rw1_fire') if c then c.kill('L', false) end",
+      "title": "External Kill Switch (left side)",
+      "desc": "Marshal button: selects neutral, opens the clutch and cuts all electrical circuits"
+    },
+    "rw1_ext_L": {
+      "order": 1.1,
+      "onDown": "local c = controller.getController('rw1_fire') if c then c.fire('L') end",
+      "icon": "fireExtinguisher",
+      "title": "External Extinguisher (left side)",
+      "desc": "Pull ring: single discharge, cuts the car. No restart until the vehicle is reset"
+    },
+    "rw1_ksw_R": {
+      "order": 1.0,
+      "onDown": "local c = controller.getController('rw1_fire') if c then c.kill('R', true) end",
+      "onUp": "local c = controller.getController('rw1_fire') if c then c.kill('R', false) end",
+      "title": "External Kill Switch (right side)",
+      "desc": "Marshal button: selects neutral, opens the clutch and cuts all electrical circuits"
+    },
+    "rw1_ext_R": {
+      "order": 1.1,
+      "onDown": "local c = controller.getController('rw1_fire') if c then c.fire('R') end",
+      "icon": "fireExtinguisher",
+      "title": "External Extinguisher (right side)",
+      "desc": "Pull ring: single discharge, cuts the car. No restart until the vehicle is reset"
+    },
+    "rw1_ksw_in": {
+      "order": 1.2,
+      "onDown": "local c = controller.getController('rw1_fire') if c then c.kill('in', true) end",
+      "onUp": "local c = controller.getController('rw1_fire') if c then c.kill('in', false) end",
+      "title": "Driver Kill Switch",
+      "desc": "Cuts ignition, pumps and hybrid system (same as MASTER to P0)"
+    },
+    "rw1_ext_in": {
+      "order": 1.3,
+      "onDown": "local c = controller.getController('rw1_fire') if c then c.fire('in') end",
+      "onUp": "local c = controller.getController('rw1_fire') if c then c.release() end",
+      "icon": "fireExtinguisher",
+      "title": "Driver Extinguisher",
+      "desc": "Guarded button under the console: single discharge, cuts the car. No restart until the vehicle is reset"
+    }
+  }
+}

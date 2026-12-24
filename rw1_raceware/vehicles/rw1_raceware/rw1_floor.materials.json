@@ -1,0 +1,74 @@
+{
+  "rw1_floor_skid": {
+    "name": "rw1_floor_skid",
+    "mapTo": "rw1_floor_skid",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.1,
+          0.055,
+          0.03,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.72
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_floor_titanium": {
+    "name": "rw1_floor_titanium",
+    "mapTo": "rw1_floor_titanium",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.5,
+          0.48,
+          0.45,
+          1
+        ],
+        "metallicFactor": 1,
+        "roughnessFactor": 0.42
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_floor_bolt": {
+    "name": "rw1_floor_bolt",
+    "mapTo": "rw1_floor_bolt",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.05,
+          0.05,
+          0.055,
+          1
+        ],
+        "metallicFactor": 0.9,
+        "roughnessFactor": 0.45
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  }
+}

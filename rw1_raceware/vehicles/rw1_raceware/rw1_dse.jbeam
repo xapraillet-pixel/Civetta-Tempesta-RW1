@@ -1,0 +1,120 @@
+{
+//RW1 v7 - electronique de conduite (DSE) : meme systeme que les voitures officielles BeamNG (repris de la Scintilla race),
+//reduit aux controleurs utiles a une LMH propulsion (pas d'aero active, pas d'amortisseurs pilotes, pas de 4 roues motrices).
+//v28 : les anciens "drive modes" (race / wet / off) sont remplaces par le volant : roulettes TC SLIP et TC CUT, molette ENGINE (rw1_wheel.lua).
+//v25c : ESP et ABS retires (art. 11.5). Antipatinage moteur garde (art. 9.6).
+"rw1_DSE": {
+    "information":{"authors":"Raceware, BeamNG","name":"RW1 Driving & Safety Electronics","value":2500,},
+    "slotType" : "rw1_DSE",
+    "slots2":[
+        ["name",               "allowTypes",           "denyTypes", "default",              "description"],
+        ["rw1_DSE_TC",         ["rw1_DSE_TC"],         [],          "rw1_DSE_TC_RWD",       "Traction Control"],
+    ],
+    //v67 : poutres sans effet (raideur nulle), une par piece a cacher : elles portent le changement de matiere commande par rw1_links.lua
+    "beams": [
+        ["id1:", "id2:"],
+        {"beamType":"|NORMAL", "beamSpring":0, "beamDamp":0, "beamDeform":"FLT_MAX", "beamStrength":"FLT_MAX", "deformationTriggerRatio":1000},
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_brk_hose_R"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_brk_hose_R_R"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_hyb_halfshafts"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_hyb_halfshafts_R"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_sens_wire_R"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_sens_wire_R_R"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_sk_halfshaft_boots"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_sk_halfshaft_boots_R"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_sk_halfshafts"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_sk_halfshafts_R"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_arb_F"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_arb_F_L"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_arb_F_R"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_arb_R"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_arb_R_L"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_arb_R_R"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_boot_FL"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_boot_FR"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_damper_FL"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_damper_FR"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_damprod_FL"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_damprod_FR"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_lowerarm_F"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_lowerarm_F_R"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_lowerarm_R"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_lowerarm_R_R"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_pushrod_FL"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_pushrod_FR"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_pushrod_R"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_pushrod_R_R"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_rocker_FL"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_rocker_FR"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_spring_FL"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_spring_FR"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_tierod_FL"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_tierod_FR"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_tierod_R"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_tierod_R_R"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_upperarm_F"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_upperarm_F_R"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_upperarm_R"}],
+        ["nsL", "nsR", {"deformGroup":"rw1_hide_susp_upperarm_R_R"}],
+    ],
+    "controller": [
+        ["fileName"],
+        ["drivingDynamics/CMU", {"name":"CMU"}],
+        ["drivingDynamics/sensors/sensorHub"],
+        ["drivingDynamics/sensors/virtualSensors", {"name":"sensors"}],
+        ["drivingDynamics/sensors/vehicleData", {"name":"vehicleData"}],
+        ["drivingDynamics/supervisors/components/motorTorqueControl", {"name":"motorTorqueControl"}],
+        ["drivingDynamics/supervisors/components/brakeControl", {"name":"brakeControl"}],
+        ["drivingDynamics/supervisors/slipProviders/virtualSpeedSlip"],
+        ["twoStepLaunch"],
+        ["rw1_pit", {"name":"rw1_pit"}],
+        //v28 : cerveau du volant (boutons, molettes, ecran, diodes) et chrono de bord. Pieces mobiles : bloc "rw1_wheel" de rw1_interior.jbeam
+        ["rw1_lap", {"name":"rw1_lap"}],
+        ["rw1_power", {"name":"rw1_power"}],
+        ["rw1_faults", {"name":"rw1_faults"}],
+        ["rw1_tyres", {"name":"rw1_tyres"}],
+        ["rw1_links", {"name":"rw1_links"}],
+        ["rw1_prep", {"name":"rw1_prep"}],
+        //v60 : anti-calage (art. 5.16) et retour au stand en electrique (art. 5.3.2)
+        ["rw1_antistall", {"name":"rw1_antistall"}],
+        ["rw1_limphome", {"name":"rw1_limphome"}],
+        ["rw1_wheel", {"name":"rw1_wheel"}],
+    ],
+    "rw1_antistall": {"level":2},
+    "rw1_limphome": {"speedKmh":80},
+    "rw1_pit": {"speedKmh":60, "fcyKmh":80, "wheelRadius":0.355, "minRPM":1800},
+    "vehicleData": {
+        "skewStiffnessFront": 195000,
+        "skewStiffnessRear": 287000
+    }
+},
+"rw1_DSE_TC_RWD": {
+    "information":{"authors":"Raceware, BeamNG","name":"Traction Control (RWD)","value":800,},
+    "slotType" : "rw1_DSE_TC",
+    "controller": [
+        ["fileName"],
+        ["drivingDynamics/supervisors/tractionControl", {"name": "tractionControl"}]
+    ],
+    "tractionControl": {
+        "tractionControlledMotors": ["mainEngine"]
+    },
+    "motorTorqueControl": {
+        "useForTractionControl": true,
+        "tractionControl": {
+            "wheelGroupSettings":[
+                ["motorName",   "slipThreshold",    "kP",   "kI",   "kD",   "integralInCoef",   "integralOutCoef"],
+                ["mainEngine",  99,                 2.0,    0.1,    0.15,   200,                80]
+            ]
+        }
+    },
+    "brakeControl": {
+        "useForTractionControl": true,
+        "tractionControl": {
+            "wheelGroupSettings":[
+                ["motorName",   "slipThreshold",    "slipRangeThreshold",   "maxVelocity",   "kP",   "kI",   "kD",   "integralInCoef",   "integralOutCoef"],
+                ["mainEngine",  99,                 0.1,                    30,              1,      1.5,    0,      20,                 2]
+            ]
+        }
+    }
+},
+}

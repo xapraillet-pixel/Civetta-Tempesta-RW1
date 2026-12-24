@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+<asset><contributor><author>Raceware</author><authoring_tool>RW1 dessous du bac</authoring_tool></contributor><unit name="meter" meter="1"/><up_axis>Z_UP</up_axis></asset>
+<library_effects><effect id="rw1_eng_carbon-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.6 0.6 0.6 1</color></diffuse></lambert></technique></profile_COMMON></effect></library_effects><library_materials><material id="rw1_eng_carbon-material" name="rw1_eng_carbon"><instance_effect url="#rw1_eng_carbon-effect"/></material></library_materials><library_geometries>
+<geometry id="rw1_elec_under-mesh" name="rw1_elec_under"><mesh>
+<source id="rw1_elec_under-pos"><float_array id="rw1_elec_under-pos-a" count="12">-0.40000 0.70000 0.07950 -0.40000 1.13500 0.07950 -0.06000 0.70000 0.07950 -0.06000 1.13500 0.07950</float_array><technique_common><accessor source="#rw1_elec_under-pos-a" count="4" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="rw1_elec_under-nor"><float_array id="rw1_elec_under-nor-a" count="12">0.00000 0.00000 -1.00000 0.00000 0.00000 -1.00000 0.00000 0.00000 -1.00000 0.00000 0.00000 -1.00000</float_array><technique_common><accessor source="#rw1_elec_under-nor-a" count="4" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="rw1_elec_under-uv"><float_array id="rw1_elec_under-uv-a" count="8">-3.33333 5.83333 -3.33333 9.45833 -0.50000 5.83333 -0.50000 9.45833</float_array><technique_common><accessor source="#rw1_elec_under-uv-a" count="4" stride="2"><param name="S" type="float"/><param name="T" type="float"/></accessor></technique_common></source>
+<vertices id="rw1_elec_under-vtx"><input semantic="POSITION" source="#rw1_elec_under-pos"/></vertices>
+<triangles material="rw1_eng_carbon-material" count="2"><input semantic="VERTEX" source="#rw1_elec_under-vtx" offset="0"/><input semantic="NORMAL" source="#rw1_elec_under-nor" offset="0"/><input semantic="TEXCOORD" source="#rw1_elec_under-uv" offset="0" set="0"/><p>0 3 2 0 1 3</p></triangles>
+</mesh></geometry>
+</library_geometries><library_visual_scenes><visual_scene id="Scene" name="Scene">
+<node id="rw1_elec_under" name="rw1_elec_under" type="NODE"><matrix sid="transform">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</matrix><instance_geometry url="#rw1_elec_under-mesh" name="rw1_elec_under"><bind_material><technique_common><instance_material symbol="rw1_eng_carbon-material" target="#rw1_eng_carbon-material"/></technique_common></bind_material></instance_geometry></node>
+</visual_scene></library_visual_scenes><scene><instance_visual_scene url="#Scene"/></scene></COLLADA>

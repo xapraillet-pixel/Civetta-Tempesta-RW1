@@ -1,0 +1,76 @@
+{
+  "rw1_exh_tube": {
+    "name": "rw1_exh_tube",
+    "mapTo": "rw1_exh_tube",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallicFactor": 1.0,
+        "roughnessFactor": 1.0,
+        "baseColorMap": "/vehicles/rw1_raceware/rw1_exh_b.color.png",
+        "roughnessMap": "/vehicles/rw1_raceware/rw1_exh_r.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_exh_steel": {
+    "name": "rw1_exh_steel",
+    "mapTo": "rw1_exh_steel",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.42,
+          0.41,
+          0.4,
+          1
+        ],
+        "metallicFactor": 1.0,
+        "roughnessFactor": 0.38
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_exh_soot": {
+    "name": "rw1_exh_soot",
+    "mapTo": "rw1_exh_soot",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.018,
+          0.016,
+          0.015,
+          1
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.92
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  }
+}

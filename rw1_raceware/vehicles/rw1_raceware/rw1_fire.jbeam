@@ -1,0 +1,88 @@
+{
+//RW1 v41 - circuit d'extinction et coupe-circuit (ecrit par Outils/extinction_model.py, ne pas modifier a la main). Poids de la bouteille (environ 4 kg) : a l'etape masse.
+//Pieces mobiles : rw1_wheel.lua. Logique : lua/controller/rw1_fire.lua. Les noeuds fire_* sont les 3 buses : le produit sort de la.
+"rw1_fire": {
+    "information":{"authors":"Raceware","name":"Fire System & Kill Switches","value":2800,},
+    "slotType" : "rw1_controls",
+    "controller": [
+        ["fileName"],
+        ["rw1_fire", {"name":"rw1_fire", "nozzles":[{"node": "fire_c", "from": "aR"}, {"node": "fire_eL", "from": "bhL"}, {"node": "fire_eR", "from": "bhR"}]}],
+    ],
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["rw1_fire_fixed", ["rw1_cell"]],
+    ],
+    "nodes": [
+        ["id", "posX", "posY", "posZ"],
+        {"collision":false}, {"selfCollision":false}, {"nodeMaterial":"|NM_METAL"}, {"group":""}, {"nodeWeight":0.15},
+        ["fire_c", -0.4259, 0.9538, 0.4649],
+        ["fire_eL", 0.3000, 1.8185, 0.6250],
+        ["fire_eR", -0.3000, 1.8185, 0.6250],
+    ],
+    "beams": [
+        ["id1:", "id2:"],
+        {"beamType":"|NORMAL", "beamPrecompression":1}, {"beamSpring":121000, "beamDamp":6}, {"beamDeform":20000, "beamStrength":"FLT_MAX"},
+        ["fire_c", "csR"],
+        ["fire_c", "bsR"],
+        ["fire_c", "cR"],
+        ["fire_c", "bR"],
+        ["fire_c", "bhR"],
+        ["fire_eL", "esL"],
+        ["fire_eL", "dsL"],
+        ["fire_eL", "dhL"],
+        ["fire_eL", "eL"],
+        ["fire_eL", "ec"],
+        ["fire_eR", "esR"],
+        ["fire_eR", "dsR"],
+        ["fire_eR", "dhR"],
+        ["fire_eR", "eR"],
+        ["fire_eR", "ec"],
+    ],
+    "props": [
+        ["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
+        ["rw1_one", "rw1_fire_gauge", "bsL","bsR","csL", {"x":0,"y":0,"z":0}, {"x":0,"y":1,"z":0}, {"x":0,"y":0,"z":0}, -1000, 1000, 0, 1, {"baseTranslationGlobal":{"x":-0.3600,"y":0.6218,"z":0.1390}, "baseRotationGlobal":{"x":0,"y":0,"z":0}}],
+        ["rw1_one", "rw1_fire_btn_in", "bsL","bsR","csL", {"x":0,"y":0,"z":0}, {"x":0,"y":1,"z":0}, {"x":0,"y":0,"z":0}, -1000, 1000, 0, 1, {"baseTranslationGlobal":{"x":-0.0520,"y":0.8000,"z":0.3830}, "baseRotationGlobal":{"x":0,"y":0,"z":0}}],
+        ["rw1_one", "rw1_fire_ksw_L", "bsL","bsR","csL", {"x":0,"y":0,"z":0}, {"x":0,"y":1,"z":0}, {"x":0,"y":0,"z":0}, -1000, 1000, 0, 1, {"baseTranslationGlobal":{"x":0.4679,"y":0.7550,"z":0.6550}, "baseRotationGlobal":{"x":0,"y":0,"z":0}}],
+        ["rw1_one", "rw1_fire_ext_L", "bsL","bsR","csL", {"x":0,"y":0,"z":0}, {"x":0,"y":1,"z":0}, {"x":0,"y":0,"z":0}, -1000, 1000, 0, 1, {"baseTranslationGlobal":{"x":0.4625,"y":0.6900,"z":0.6550}, "baseRotationGlobal":{"x":0,"y":0,"z":0}}],
+        ["rw1_one", "rw1_fire_ksw_R", "bsL","bsR","csL", {"x":0,"y":0,"z":0}, {"x":0,"y":1,"z":0}, {"x":0,"y":0,"z":0}, -1000, 1000, 0, 1, {"baseTranslationGlobal":{"x":-0.4679,"y":0.7550,"z":0.6550}, "baseRotationGlobal":{"x":0,"y":0,"z":0}}],
+        ["rw1_one", "rw1_fire_ext_R", "bsL","bsR","csL", {"x":0,"y":0,"z":0}, {"x":0,"y":1,"z":0}, {"x":0,"y":0,"z":0}, -1000, 1000, 0, 1, {"baseTranslationGlobal":{"x":-0.4625,"y":0.6900,"z":0.6550}, "baseRotationGlobal":{"x":0,"y":0,"z":0}}],
+    ],
+    "rw1_fire": {"parts":[
+        {"mesh": "rw1_fire_gauge", "pivot": [0, 0, 0], "kind": "ext", "id": "gauge", "elec": "rw1_fire_press", "axis": [0, 1, 0], "notch": -210, "travel": 0.0, "speed": 4, "fixed": true},
+        {"mesh": "rw1_fire_btn_in", "pivot": [0, 0, 0], "kind": "ext", "id": "btn_in", "elec": "rw1_ext_in", "axis": [0, 1, 0], "notch": 0.0, "travel": -0.0045, "speed": 12.0, "fixed": true},
+        {"mesh": "rw1_fire_ksw_L", "pivot": [0, 0, 0], "kind": "ext", "id": "ksw_L", "elec": "rw1_ksw_L", "axis": [0.9756983754625815, -0.023999960040075798, 0.21779963736368788], "notch": 0.0, "travel": -0.0045, "speed": 12.0, "fixed": true, "dir": [0.9757, -0.024, 0.2178]},
+        {"mesh": "rw1_fire_ext_L", "pivot": [0, 0, 0], "kind": "ext", "id": "ext_L", "elec": "rw1_ext_L", "axis": [0.9684592771426077, -0.13029452123044066, 0.21239106914309747], "notch": 0.0, "travel": 0.025, "speed": 12.0, "fixed": true, "dir": [0.96846, -0.13029, 0.21239]},
+        {"mesh": "rw1_fire_ksw_R", "pivot": [0, 0, 0], "kind": "ext", "id": "ksw_R", "elec": "rw1_ksw_R", "axis": [-0.9756983754625815, -0.023999960040075798, 0.21779963736368788], "notch": 0.0, "travel": -0.0045, "speed": 12.0, "fixed": true, "dir": [-0.9757, -0.024, 0.2178]},
+        {"mesh": "rw1_fire_ext_R", "pivot": [0, 0, 0], "kind": "ext", "id": "ext_R", "elec": "rw1_ext_R", "axis": [-0.9684592771426077, -0.13029452123044066, 0.21239106914309747], "notch": 0.0, "travel": 0.025, "speed": 12.0, "fixed": true, "dir": [-0.96846, -0.13029, 0.21239]}
+    ]},
+    "glowMap": {
+        "rw1_fire_led_g":{"simpleFunction": "rw1_fire_armed", "off": "rw1_fire_led_g", "on": "rw1_fire_led_g_on"},
+        "rw1_fire_led_r":{"simpleFunction": "rw1_fire_empty", "off": "rw1_fire_led_r", "on": "rw1_fire_led_r_on"},
+    },
+    "triggers2": [
+        ["id", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
+        ["extinguisher_in", "bsL", "bsR", "csL", "sphere", 0.015, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"baseTranslationGlobal":{"x":-0.0520,"y":0.8100,"z":0.3830}, "color":[1, 0.1, 0.1, 1]}],
+        ["killswitch_L", "bsL", "bsR", "csL", "sphere", 0.02, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"baseTranslationGlobal":{"x":0.4757,"y":0.7548,"z":0.6567}, "color":[1, 0.1, 0.1, 1]}],
+        ["extinguisher_L", "bsL", "bsR", "csL", "sphere", 0.018, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"baseTranslationGlobal":{"x":0.4896,"y":0.6864,"z":0.6609}, "color":[1, 0.1, 0.1, 1]}],
+        ["killswitch_R", "bsL", "bsR", "csL", "sphere", 0.02, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"baseTranslationGlobal":{"x":-0.4757,"y":0.7548,"z":0.6567}, "color":[1, 0.1, 0.1, 1]}],
+        ["extinguisher_R", "bsL", "bsR", "csL", "sphere", 0.018, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"baseTranslationGlobal":{"x":-0.4896,"y":0.6864,"z":0.6609}, "color":[1, 0.1, 0.1, 1]}],
+    ],
+    "triggerEventLinks2": [
+        ["triggerId:triggers2", "triggerInput", "inputAction"],
+        ["extinguisher_in", "action0", "rw1_ext_in"],
+        ["killswitch_L", "action0", "rw1_ksw_L"],
+        ["extinguisher_L", "action0", "rw1_ext_L"],
+        ["killswitch_R", "action0", "rw1_ksw_R"],
+        ["extinguisher_R", "action0", "rw1_ext_R"],
+    ],
+    "actionsEnabled": [
+        ["id"],
+        ["rw1_ksw_L"],
+        ["rw1_ext_L"],
+        ["rw1_ksw_R"],
+        ["rw1_ext_R"],
+        ["rw1_ksw_in"],
+        ["rw1_ext_in"],
+    ],
+},
+}

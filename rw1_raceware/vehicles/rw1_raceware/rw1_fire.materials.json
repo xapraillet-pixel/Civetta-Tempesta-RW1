@@ -1,0 +1,185 @@
+{
+  "rw1_fire_paint": {
+    "name": "rw1_fire_paint",
+    "mapTo": "rw1_fire_paint",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.55,
+          0.012,
+          0.012,
+          1
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.22
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_fire_blue": {
+    "name": "rw1_fire_blue",
+    "mapTo": "rw1_fire_blue",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.02,
+          0.1,
+          0.5,
+          1
+        ],
+        "metallicFactor": 0.4,
+        "roughnessFactor": 0.35
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_fire_label": {
+    "name": "rw1_fire_label",
+    "mapTo": "rw1_fire_label",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.5,
+        "baseColorMap": "/vehicles/rw1_raceware/rw1_fire_label.color.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_fire_led_g": {
+    "name": "rw1_fire_led_g",
+    "mapTo": "rw1_fire_led_g",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.016,
+          0.1,
+          0.022,
+          1
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.25
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_fire_led_g_on": {
+    "name": "rw1_fire_led_g_on",
+    "mapTo": "rw1_fire_led_g_on",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.033,
+          0.352,
+          0.056,
+          1
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.4,
+        "emissive": true,
+        "emissiveFactor": [
+          0.06,
+          0.9,
+          0.12
+        ],
+        "emissiveIntensityNits": 1500
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_fire_led_r": {
+    "name": "rw1_fire_led_r",
+    "mapTo": "rw1_fire_led_r",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.11,
+          0.014,
+          0.012,
+          1
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.25
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_fire_led_r_on": {
+    "name": "rw1_fire_led_r_on",
+    "mapTo": "rw1_fire_led_r_on",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.39,
+          0.025,
+          0.018,
+          1
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.4,
+        "emissive": true,
+        "emissiveFactor": [
+          1,
+          0.04,
+          0.02
+        ],
+        "emissiveIntensityNits": 1500
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  }
+}

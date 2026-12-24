@@ -1,0 +1,11 @@
+{
+  "fileversion": 2,
+  "actions": {
+    "rw1_front_hatch": {
+      "order": 4.1,
+      "onDown": "local f = controller.getController('rw1_front') if f then f.toggleHatch() end",
+      "title": "Service Hatch: open / close",
+      "desc": "Opens the nose hatch (brake and clutch fluid). Car stopped only"
+    }
+  }
+}
