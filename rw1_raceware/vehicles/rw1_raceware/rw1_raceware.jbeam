@@ -1,0 +1,82 @@
+{
+//RW1 - fichier vehicule racine. slotType "main" : c'est la piece que BeamNG charge et qui assemble tout l'arbre.
+//Arbre : main -> rw1_cell -> (rw1_engine -> rw1_gearbox -> rw1_differential -> ...), rw1_fueltank, rw1_suspension_F/R.
+//Repere : X+ gauche, Y+ arriere, Z+ haut.
+"rw1_raceware": {
+    "information":{
+        "authors":"Raceware by Digiturn",
+        "name":"RW1 Hypercar LMH",
+        "value":1200000,
+    },
+    "slotType" : "main",
+    "slots2": [
+        ["name", "allowTypes", "denyTypes", "default", "description"],
+        //DSE en premier : son module ABS doit preceder les rangees de roues
+        ["rw1_DSE", ["rw1_DSE"], [], "rw1_DSE", "Driving & Safety Electronics"],
+        ["rw1_cell", ["rw1_cell"], [], "rw1_cell", "Survival Cell", {"coreSlot":true}],
+        ["rw1_interior", ["rw1_interior"], [], "rw1_interior_race", "Interior"],
+        ["rw1_body", ["rw1_body"], [], "", "Body"],
+        ["rw1_body_mid", ["rw1_body_mid"], [], "", "Body, Middle Section"],
+        ["rw1_body_rear", ["rw1_body_rear"], [], "", "Body, Rear Section"],
+        ["rw1_accessories", ["rw1_accessories"], [], "", "Race Equipment"],
+        //v8 implantation mecanique (Outils/gen_pack.py, doc Intern doc/RW1 - Implantation mecanique.md)
+        ["rw1_crashbox_F", ["rw1_crashbox_F"], [], "rw1_crashbox_F", "Front Impact Structure"],
+        ["rw1_crashbox_R", ["rw1_crashbox_R"], [], "rw1_crashbox_R", "Rear Impact Structure"],
+        ["rw1_oiltank", ["rw1_oiltank"], [], "rw1_oiltank", "Dry Sump Oil Tank"],
+        ["rw1_oilcooler", ["rw1_oilcooler"], [], "rw1_oilcooler", "Oil Cooler"],
+        ["rw1_electronics", ["rw1_electronics"], [], "rw1_electronics", "Electronics Bay"],
+        ["rw1_hybrid", ["rw1_hybrid"], [], "rw1_hybrid", "Front Hybrid System"],
+        ["rw1_airjacks", ["rw1_airjacks"], [], "rw1_airjacks", "On-board Air Jacks"],
+        ["paint_design", ["paint_design"], [], "", "Paint Design"],
+    ],
+    "controller": [
+        ["fileName"],
+        ["vehicleController", {}],
+    ],
+    //v3 : convention officielle BeamNG (comme la Bolide) : vrais noeuds du plancher de la cellule.
+    //ref = plancher droit station a, back = juste derriere (station b), left = en face a gauche, up = petit noeud juste au-dessus.
+    //leftCorner / rightCorner = coins avant (provisoire : avant de la cellule, a deplacer sur le nez avec la carrosserie).
+    "refNodes": [
+        ["ref:", "back:", "left:", "up:", "leftCorner:", "rightCorner:"],
+        ["aR", "bR", "aL", "rw1_refup", "fL", "fR"],
+    ],
+    "cameraExternal":{
+        "distance":7.5,
+        "distanceMin":1.8,
+        "offset":{"x":0, "y":0.3, "z":0.9},
+        "fov":55,
+    },
+    //v18 : bande pare-soleil CIVETTA (autocollant, Outils/etiquettes.py)
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+    ],
+    //v18 : isolation de l'habitacle. Sans cette ligne le jeu prend 1 (etouffement maximal : moteur inaudible dedans).
+    //Officiels : Bolide / Scintilla coupe 0,12 + vitres et portes, buggy et voitures ouvertes 0. Ici carbone nu, moteur contre la cloison : 0,10.
+    "sounds":{"cabinFilterCoef":0.10},
+    //v6 : camera pilote (yeux du mannequin 1,85 m de la cellule v5, entre l'arceau avant et l'arceau principal). v39 : yeux a 17 cm devant l'appuie-tete du baquet neuf.
+    "camerasInternal":[
+        ["type", "x", "y", "z", "fov", "id1:", "id2:", "id3:", "id4:", "id5:", "id6:"],
+        {"nodeWeight":1.9},{"selfCollision":false},{"collision":false},
+        {"beamSpring":1100, "beamDamp":150},
+        ["driver", 0.150, 1.350, 0.820, 70, "bhL","bhR","dhL","dhR","bsL","bsR", {"isInside":true,"beamDeform":5001000,"beamStrength":"FLT_MAX"}],
+        {"selfCollision":true},{"collision":true},
+    ],
+    "nodes": [
+         ["id", "posX", "posY", "posZ"],
+         {"selfCollision":false},
+         {"collision":false},
+         {"group":""},
+         {"nodeWeight":1.0},
+         ["rw1_refup", -0.40, 0.50, 0.42],
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":501000,"beamDamp":100},
+          {"beamDeform":60000,"beamStrength":"FLT_MAX"},
+          //noeud "up" des reperes, tenu sur 6 noeuds de la cellule (comme ref1r de la Bolide)
+          ["rw1_refup","aR"],["rw1_refup","aL"],["rw1_refup","bR"],["rw1_refup","asR"],["rw1_refup","fR"],["rw1_refup","bsR"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+}

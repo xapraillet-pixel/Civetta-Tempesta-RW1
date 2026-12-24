@@ -1,0 +1,30 @@
+{
+  "fileversion": 2,
+  "actions": {
+    "rw1_waterPump": {
+      "order": 2.0,
+      "onDown": "controller.getControllerSafe('rw1_startSequence').toggleWater()",
+      "title": "Water Pump",
+      "desc": "Electric water pump switch"
+    },
+    "rw1_fuelPump": {
+      "order": 2.1,
+      "onDown": "controller.getControllerSafe('rw1_startSequence').toggleFuel()",
+      "title": "Fuel Pump",
+      "desc": "Fuel pump switch: pressurises the fuel rail"
+    },
+    "rw1_ignition": {
+      "order": 2.2,
+      "onDown": "controller.getControllerSafe('rw1_startSequence').toggleIgnition()",
+      "title": "Ignition",
+      "desc": "Ignition and ECU switch"
+    },
+    "rw1_starter": {
+      "order": 2.3,
+      "onDown": "controller.getControllerSafe('rw1_startSequence').starterButton(true)",
+      "onUp": "controller.getControllerSafe('rw1_startSequence').starterButton(false)",
+      "title": "Starter",
+      "desc": "Starter button, hold"
+    }
+  }
+}

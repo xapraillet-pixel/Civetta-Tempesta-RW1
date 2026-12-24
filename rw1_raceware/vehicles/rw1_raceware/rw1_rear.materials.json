@@ -1,0 +1,179 @@
+{
+  "rw1_rear_light": {
+    "name": "rw1_rear_light",
+    "mapTo": "rw1_rear_light",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.22,
+          0.008,
+          0.008,
+          1
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.25,
+        "clearCoatFactor": 0.6,
+        "clearCoatRoughnessFactor": 0.05
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_rear_stop": {
+    "name": "rw1_rear_stop",
+    "mapTo": "rw1_rear_stop",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.22,
+          0.008,
+          0.008,
+          1
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.25,
+        "clearCoatFactor": 0.6,
+        "clearCoatRoughnessFactor": 0.05
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_rear_rain": {
+    "name": "rw1_rear_rain",
+    "mapTo": "rw1_rear_rain",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.22,
+          0.008,
+          0.008,
+          1
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.25,
+        "clearCoatFactor": 0.6,
+        "clearCoatRoughnessFactor": 0.05
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_rear_tail_on": {
+    "name": "rw1_rear_tail_on",
+    "mapTo": "rw1_rear_tail_on",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.55,
+          0.004,
+          0.003,
+          1
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.25,
+        "clearCoatFactor": 0.6,
+        "clearCoatRoughnessFactor": 0.05,
+        "emissive": true,
+        "emissiveFactor": [
+          1,
+          0.008,
+          0.004
+        ],
+        "emissiveIntensityNits": 2200
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_rear_brake_on": {
+    "name": "rw1_rear_brake_on",
+    "mapTo": "rw1_rear_brake_on",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.55,
+          0.004,
+          0.003,
+          1
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.25,
+        "clearCoatFactor": 0.6,
+        "clearCoatRoughnessFactor": 0.05,
+        "emissive": true,
+        "emissiveFactor": [
+          1,
+          0.008,
+          0.004
+        ],
+        "emissiveIntensityNits": 10000
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_rear_rain_on": {
+    "name": "rw1_rear_rain_on",
+    "mapTo": "rw1_rear_rain_on",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.55,
+          0.004,
+          0.003,
+          1
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.25,
+        "clearCoatFactor": 0.6,
+        "clearCoatRoughnessFactor": 0.05,
+        "emissive": true,
+        "emissiveFactor": [
+          1,
+          0.008,
+          0.004
+        ],
+        "emissiveIntensityNits": 10000
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  }
+}

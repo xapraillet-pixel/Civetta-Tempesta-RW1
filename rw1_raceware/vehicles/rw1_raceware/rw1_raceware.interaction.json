@@ -1,0 +1,29 @@
+{
+  "fileversion": 2,
+  "actions": {
+    "rw1_door_L_out": {
+      "order": 0.5,
+      "onDown": "controller.getControllerSafe('door_L_handle').press('out')",
+      "title": "Left Door (outside handle)",
+      "desc": "Opens or closes the door"
+    },
+    "rw1_door_L_in": {
+      "order": 0.5,
+      "onDown": "controller.getControllerSafe('door_L_handle').press('in')",
+      "title": "Left Door (inside lever)",
+      "desc": "Opens or closes the door"
+    },
+    "rw1_door_R_out": {
+      "order": 0.5,
+      "onDown": "controller.getControllerSafe('door_R_handle').press('out')",
+      "title": "Right Door (outside handle)",
+      "desc": "Opens or closes the door"
+    },
+    "rw1_door_R_in": {
+      "order": 0.5,
+      "onDown": "controller.getControllerSafe('door_R_handle').press('in')",
+      "title": "Right Door (inside lever)",
+      "desc": "Opens or closes the door"
+    }
+  }
+}

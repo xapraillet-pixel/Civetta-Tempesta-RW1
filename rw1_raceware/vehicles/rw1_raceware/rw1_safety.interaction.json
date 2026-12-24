@@ -1,0 +1,23 @@
+{
+  "fileversion": 2,
+  "actions": {
+    "rw1_stall_up": {
+      "order": 6.0,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.turn('stall', 1) end",
+      "title": "Anti-Stall: next level",
+      "desc": "OFF, LOW, MEDIUM, HIGH: engine speed below which the clutch opens by itself"
+    },
+    "rw1_stall_down": {
+      "order": 6.1,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.turn('stall', -1) end",
+      "title": "Anti-Stall: previous level",
+      "desc": "OFF, LOW, MEDIUM, HIGH: engine speed below which the clutch opens by itself"
+    },
+    "rw1_limp_toggle": {
+      "order": 6.2,
+      "onDown": "local l = controller.getController('rw1_limphome') if l then l.toggle() end",
+      "title": "Electric Mode",
+      "desc": "Last resort: stops the V10 and drives back to the pits on the front electric motor"
+    }
+  }
+}

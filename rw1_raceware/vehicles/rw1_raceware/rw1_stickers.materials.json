@@ -1,0 +1,62 @@
+{
+  "rw1_paint_1_stk": {
+    "name": "rw1_paint_1_stk",
+    "mapTo": "rw1_paint_1_stk",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.32,
+          1
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 1.0,
+        "clearCoatFactor": 0.5,
+        "clearCoatRoughnessFactor": 0.05,
+        "baseColorMap": "/vehicles/common/carbonfiber_d.color.png",
+        "normalMap": "/vehicles/common/carbonfiber_n.normal.png",
+        "roughnessMap": "/vehicles/common/carbonfiber_r.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "carbone_nu": 1
+  },
+  "rw1_aero_carbon_stk": {
+    "name": "rw1_aero_carbon_stk",
+    "mapTo": "rw1_aero_carbon_stk",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.32,
+          1
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 1.0,
+        "clearCoatFactor": 0.5,
+        "clearCoatRoughnessFactor": 0.05,
+        "baseColorMap": "/vehicles/common/carbonfiber_d.color.png",
+        "normalMap": "/vehicles/common/carbonfiber_n.normal.png",
+        "roughnessMap": "/vehicles/common/carbonfiber_r.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "carbone_nu": 1
+  }
+}

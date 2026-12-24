@@ -1,0 +1,26 @@
+{
+  "rw1_mirror": {
+    "name": "rw1_mirror",
+    "mapTo": "rw1_mirror",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.82,
+          0.84,
+          0.86,
+          1
+        ],
+        "metallicFactor": 1.0,
+        "roughnessFactor": 0.03
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  }
+}

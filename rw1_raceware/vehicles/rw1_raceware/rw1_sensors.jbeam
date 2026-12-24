@@ -1,0 +1,16 @@
+{
+//RW1 v43 - CAPTEURS : vitesse des 4 roues, moteur, Pitot (ecrit par Outils/capteurs_model.py). Logique et pannes : lua/controller/rw1_sensors.lua. Visuel, sans noeuds.
+"rw1_sensors": {
+    "information":{"authors":"Raceware","name":"RW1 Sensor Set","value":7400,},
+    "slotType" : "rw1_sensors",
+    "controller": [
+        ["fileName"],
+        ["rw1_sensors", {"name":"rw1_sensors"}],
+    ],
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["rw1_sens_hub_R", ["rw1_upright_R"]],
+        ["rw1_sens_wire_R", ["rw1_upright_R", "rw1_gearbox"], [], {"deformGroup": "rw1_hide_sens_wire_R", "deformMaterialBase": "rw1_susp_rubber", "deformMaterialDamaged": "rw1_invis"}], ["rw1_sens_wire_R_R", ["rw1_upright_R", "rw1_gearbox"], [], {"deformGroup": "rw1_hide_sens_wire_R_R", "deformMaterialBase": "rw1_susp_rubber", "deformMaterialDamaged": "rw1_invis"}],
+    ],
+},
+}

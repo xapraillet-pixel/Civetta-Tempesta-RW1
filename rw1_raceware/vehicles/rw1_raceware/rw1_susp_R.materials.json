@@ -1,0 +1,301 @@
+{
+  "rw1_susp_carbon": {
+    "name": "rw1_susp_carbon",
+    "mapTo": "rw1_susp_carbon",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 1,
+        "baseColorMap": "/vehicles/rw1_raceware/rw1_carbon_b.color.png",
+        "normalMap": "/vehicles/rw1_raceware/rw1_carbon_nm.normal.png",
+        "roughnessMap": "/vehicles/rw1_raceware/rw1_carbon_r.data.png",
+        "clearCoatFactor": 0.6,
+        "clearCoatRoughnessFactor": 0.08
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_susp_steel": {
+    "name": "rw1_susp_steel",
+    "mapTo": "rw1_susp_steel",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallicFactor": 1.0,
+        "roughnessFactor": 1,
+        "baseColorMap": "/vehicles/rw1_raceware/rw1_gb_steel_b.color.png",
+        "normalMap": "/vehicles/rw1_raceware/rw1_gb_steel_nm.normal.png",
+        "roughnessMap": "/vehicles/rw1_raceware/rw1_gb_steel_r.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_susp_chrome": {
+    "name": "rw1_susp_chrome",
+    "mapTo": "rw1_susp_chrome",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1.3,
+          1.3,
+          1.32,
+          1
+        ],
+        "metallicFactor": 1,
+        "roughnessFactor": 0.3,
+        "baseColorMap": "/vehicles/rw1_raceware/rw1_gb_steel_b.color.png",
+        "normalMap": "/vehicles/rw1_raceware/rw1_gb_steel_nm.normal.png",
+        "roughnessMap": "/vehicles/rw1_raceware/rw1_gb_steel_r.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_susp_machined": {
+    "name": "rw1_susp_machined",
+    "mapTo": "rw1_susp_machined",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallicFactor": 1.0,
+        "roughnessFactor": 1,
+        "baseColorMap": "/vehicles/rw1_raceware/rw1_gb_machined_b.color.png",
+        "normalMap": "/vehicles/rw1_raceware/rw1_gb_machined_nm.normal.png",
+        "roughnessMap": "/vehicles/rw1_raceware/rw1_gb_machined_r.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_susp_anod": {
+    "name": "rw1_susp_anod",
+    "mapTo": "rw1_susp_anod",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallicFactor": 0.6,
+        "roughnessFactor": 1,
+        "baseColorMap": "/vehicles/rw1_raceware/rw1_gb_anod_b.color.png",
+        "normalMap": "/vehicles/rw1_raceware/rw1_gb_anod_nm.normal.png",
+        "roughnessMap": "/vehicles/rw1_raceware/rw1_gb_anod_r.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_susp_fitting": {
+    "name": "rw1_susp_fitting",
+    "mapTo": "rw1_susp_fitting",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallicFactor": 0.9,
+        "roughnessFactor": 1,
+        "baseColorMap": "/vehicles/rw1_raceware/rw1_gb_fitting_b.color.png",
+        "normalMap": "/vehicles/rw1_raceware/rw1_gb_fitting_nm.normal.png",
+        "roughnessMap": "/vehicles/rw1_raceware/rw1_gb_fitting_r.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_susp_spring": {
+    "name": "rw1_susp_spring",
+    "mapTo": "rw1_susp_spring",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.62,
+          0.05,
+          0.04,
+          1
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 1.0,
+        "baseColorMap": "/vehicles/rw1_raceware/rw1_paint_b.color.png",
+        "normalMap": "/vehicles/rw1_raceware/rw1_paint_nm.normal.png",
+        "roughnessMap": "/vehicles/rw1_raceware/rw1_paint_r.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_susp_caliper": {
+    "name": "rw1_susp_caliper",
+    "mapTo": "rw1_susp_caliper",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.7,
+          0.5,
+          0.12,
+          1
+        ],
+        "metallicFactor": 0.75,
+        "roughnessFactor": 1.0,
+        "baseColorMap": "/vehicles/rw1_raceware/rw1_paint_b.color.png",
+        "normalMap": "/vehicles/rw1_raceware/rw1_paint_nm.normal.png",
+        "roughnessMap": "/vehicles/rw1_raceware/rw1_paint_r.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_susp_ccm": {
+    "name": "rw1_susp_ccm",
+    "mapTo": "rw1_susp_ccm",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 1,
+        "baseColorMap": "/vehicles/rw1_raceware/rw1_disc_b.color.png",
+        "normalMap": "/vehicles/rw1_raceware/rw1_disc_nm.normal.png",
+        "roughnessMap": "/vehicles/rw1_raceware/rw1_disc_r.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_susp_discsteel": {
+    "name": "rw1_susp_discsteel",
+    "mapTo": "rw1_susp_discsteel",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallicFactor": 1,
+        "roughnessFactor": 1.0,
+        "baseColorMap": "/vehicles/rw1_raceware/rw1_discsteel_b.color.png",
+        "normalMap": "/vehicles/rw1_raceware/rw1_discsteel_nm.normal.png",
+        "roughnessMap": "/vehicles/rw1_raceware/rw1_discsteel_r.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_susp_rubber": {
+    "name": "rw1_susp_rubber",
+    "mapTo": "rw1_susp_rubber",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.45,
+          0.45,
+          0.45,
+          1
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 1.0,
+        "baseColorMap": "/vehicles/rw1_raceware/rw1_eng_silicone_b.color.png",
+        "normalMap": "/vehicles/rw1_raceware/rw1_eng_silicone_nm.normal.png",
+        "roughnessMap": "/vehicles/rw1_raceware/rw1_eng_silicone_r.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  }
+}
