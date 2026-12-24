@@ -1,0 +1,214 @@
+{
+  "fileversion": 2,
+  "actions": {
+    "rw1_pit_toggle": {
+      "order": 5.01,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.press('pit', true) end",
+      "onUp": "local w = controller.getController('rw1_wheel') if w then w.press('pit', false) end",
+      "title": "Steering Wheel: PIT",
+      "desc": "Pit lane speed limiter (60 km/h, adjustable). Unlocks the air jacks and electric launch"
+    },
+    "rw1_w_fcy": {
+      "order": 5.02,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.press('fcy', true) end",
+      "onUp": "local w = controller.getController('rw1_wheel') if w then w.press('fcy', false) end",
+      "title": "Steering Wheel: FCY",
+      "desc": "Full Course Yellow: 80 km/h limiter, hazard lights, no hybrid deployment"
+    },
+    "rw1_w_box": {
+      "order": 5.03,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.press('box', true) end",
+      "onUp": "local w = controller.getController('rw1_wheel') if w then w.press('box', false) end",
+      "title": "Steering Wheel: BOX",
+      "desc": "Confirms a pit stop this lap and opens the PIT page"
+    },
+    "rw1_w_n": {
+      "order": 5.04,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.press('n', true) end",
+      "onUp": "local w = controller.getController('rw1_wheel') if w then w.press('n', false) end",
+      "title": "Steering Wheel: N",
+      "desc": "Selects neutral at low speed"
+    },
+    "rw1_w_tcoff": {
+      "order": 5.05,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.press('tcoff', true) end",
+      "onUp": "local w = controller.getController('rw1_wheel') if w then w.press('tcoff', false) end",
+      "title": "Steering Wheel: TC OFF",
+      "desc": "Traction control off while held"
+    },
+    "rw1_w_flash": {
+      "order": 5.06,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.press('flash', true) end",
+      "onUp": "local w = controller.getController('rw1_wheel') if w then w.press('flash', false) end",
+      "title": "Steering Wheel: FLASH",
+      "desc": "Flashes the headlights while held"
+    },
+    "rw1_w_rad": {
+      "order": 5.07,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.press('rad', true) end",
+      "onUp": "local w = controller.getController('rw1_wheel') if w then w.press('rad', false) end",
+      "title": "Steering Wheel: RADIO",
+      "desc": "Radio light on the display (cosmetic)"
+    },
+    "rw1_w_drk": {
+      "order": 5.08,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.press('drk', true) end",
+      "onUp": "local w = controller.getController('rw1_wheel') if w then w.press('drk', false) end",
+      "title": "Steering Wheel: DRINK",
+      "desc": "Drink pump light on the display (cosmetic)"
+    },
+    "rw1_w_mark": {
+      "order": 5.09,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.press('mark', true) end",
+      "onUp": "local w = controller.getController('rw1_wheel') if w then w.press('mark', false) end",
+      "title": "Steering Wheel: MARK",
+      "desc": "Short press: saves a marker in the log. Hold 1 s: sets the start/finish line of the lap timer"
+    },
+    "rw1_w_scr": {
+      "order": 5.1,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.press('scr', true) end",
+      "onUp": "local w = controller.getController('rw1_wheel') if w then w.press('scr', false) end",
+      "title": "Steering Wheel: SCREEN",
+      "desc": "Next display page"
+    },
+    "rw1_w_ok": {
+      "order": 5.11,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.press('ok', true) end",
+      "onUp": "local w = controller.getController('rw1_wheel') if w then w.press('ok', false) end",
+      "title": "Steering Wheel: OK",
+      "desc": "Confirms the selected line, or acknowledges an alarm"
+    },
+    "rw1_w_nav_up": {
+      "order": 5.12,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.nav('up') end",
+      "title": "Steering Wheel: NAV UP",
+      "desc": "Moves through the lines of a page, or changes the value being edited"
+    },
+    "rw1_w_nav_down": {
+      "order": 5.13,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.nav('down') end",
+      "title": "Steering Wheel: NAV DOWN",
+      "desc": "Moves through the lines of a page, or changes the value being edited"
+    },
+    "rw1_w_nav_left": {
+      "order": 5.14,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.nav('left') end",
+      "title": "Steering Wheel: NAV LEFT",
+      "desc": "Previous / next page"
+    },
+    "rw1_w_nav_right": {
+      "order": 5.15,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.nav('right') end",
+      "title": "Steering Wheel: NAV RIGHT",
+      "desc": "Previous / next page"
+    },
+    "rw1_w_engine_next": {
+      "order": 5.16,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.turn('engine', 1) end",
+      "title": "Steering Wheel: ENGINE map next",
+      "desc": "1 Race, 2 Quali, 3 Eco, 4 Safety Car, 5 Wet, 6 Limp"
+    },
+    "rw1_w_engine_prev": {
+      "order": 5.17,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.turn('engine', -1) end",
+      "title": "Steering Wheel: ENGINE map previous",
+      "desc": "1 Race, 2 Quali, 3 Eco, 4 Safety Car, 5 Wet, 6 Limp"
+    },
+    "rw1_w_pedal_next": {
+      "order": 5.18,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.turn('pedal', 1) end",
+      "title": "Steering Wheel: PEDAL map next",
+      "desc": "Throttle pedal curve, 1 (softest) to 6 (sharpest)"
+    },
+    "rw1_w_pedal_prev": {
+      "order": 5.19,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.turn('pedal', -1) end",
+      "title": "Steering Wheel: PEDAL map previous",
+      "desc": "Throttle pedal curve, 1 (softest) to 6 (sharpest)"
+    },
+    "rw1_w_strat_next": {
+      "order": 5.2,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.turn('strat', 1) end",
+      "title": "Steering Wheel: STRAT next",
+      "desc": "Battery strategy: 1 Charge (recharges while driving), 2 Balanced, 3 Attack, 4 Quali, 5 No deploy"
+    },
+    "rw1_w_strat_prev": {
+      "order": 5.21,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.turn('strat', -1) end",
+      "title": "Steering Wheel: STRAT previous",
+      "desc": "Battery strategy: 1 Charge (recharges while driving), 2 Balanced, 3 Attack, 4 Quali, 5 No deploy"
+    },
+    "rw1_w_art_next": {
+      "order": 5.22,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.turn('art', 1) end",
+      "title": "Steering Wheel: ARTIGLIO next",
+      "desc": "Dynamic braking: front brake share moves with speed and steering, and the car is steadied off throttle. OFF keeps the fixed BIAS balance"
+    },
+    "rw1_w_art_prev": {
+      "order": 5.23,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.turn('art', -1) end",
+      "title": "Steering Wheel: ARTIGLIO previous",
+      "desc": "Dynamic braking: front brake share moves with speed and steering, and the car is steadied off throttle. OFF keeps the fixed BIAS balance"
+    },
+    "rw1_w_bias_up": {
+      "order": 5.24,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.turn('bias', 1) end",
+      "title": "Steering Wheel: BIAS forward",
+      "desc": "Brake balance, 0.5 % per click"
+    },
+    "rw1_w_bias_down": {
+      "order": 5.25,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.turn('bias', -1) end",
+      "title": "Steering Wheel: BIAS rearward",
+      "desc": "Brake balance, 0.5 % per click"
+    },
+    "rw1_w_ebrk_up": {
+      "order": 5.26,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.turn('ebrk', 1) end",
+      "title": "Steering Wheel: EBRK up",
+      "desc": "Engine braking, 1 (least) to 5 (most)"
+    },
+    "rw1_w_ebrk_down": {
+      "order": 5.27,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.turn('ebrk', -1) end",
+      "title": "Steering Wheel: EBRK down",
+      "desc": "Engine braking, 1 (least) to 5 (most)"
+    },
+    "rw1_w_slip_up": {
+      "order": 5.28,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.turn('slip', 1) end",
+      "title": "Steering Wheel: TC SLIP up",
+      "desc": "Traction control sensitivity: 0 is off, 12 allows the least wheelspin"
+    },
+    "rw1_w_slip_down": {
+      "order": 5.29,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.turn('slip', -1) end",
+      "title": "Steering Wheel: TC SLIP down",
+      "desc": "Traction control sensitivity: 0 is off, 12 allows the least wheelspin"
+    },
+    "rw1_w_cut_up": {
+      "order": 5.3,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.turn('cut', 1) end",
+      "title": "Steering Wheel: TC CUT up",
+      "desc": "Traction control strength: 12 cuts the most power"
+    },
+    "rw1_w_cut_down": {
+      "order": 5.31,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.turn('cut', -1) end",
+      "title": "Steering Wheel: TC CUT down",
+      "desc": "Traction control strength: 12 cuts the most power"
+    },
+    "rw1_w_warmup": {
+      "order": 5.32,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.warmup() end",
+      "title": "Steering Wheel: WARM-UP mode",
+      "desc": "Car stopped: GARAGE WARM-UP (jacks, gentle engine warm-up, battery charger). Car moving: FORMATION LAP (automatic brake bias, battery charging)"
+    },
+    "rw1_w_hv": {
+      "order": 5.33,
+      "onDown": "local w = controller.getController('rw1_wheel') if w then w.toggleHV() end",
+      "title": "Steering Wheel: HYBRID high voltage",
+      "desc": "Master switch of the hybrid system"
+    }
+  }
+}

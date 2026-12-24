@@ -1,0 +1,849 @@
+//RW1 v22 - genere par Outils/roues_model.py (ne pas editer a la main). Reglement LMH 2027 art. 12 : 18", 12.5J / 14J, pneus 29/71-18 et 34/71-18.
+{
+"rw1_wheel_dreid_18x125_F": {
+    "information":{"authors":"Raceware","name":"Dreid Endurance Centerlock 18x12.5 Front Wheels","value":3200},
+    "slotType" : "wheel_F_5",
+    "slots": [
+        ["type", "default", "description"],
+        ["tire_F_rw1_18x125","tire_F_29_71_18_selecta_medium", "Front Tires"],
+    ],
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["rw1_wheel_F", ["wheel_FR","wheelhub_FR"], [], {"pos":{"x":-0.4710, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+         ["rw1_wheel_F", ["wheel_FL","wheelhub_FL"], [], {"pos":{"x": 0.4710, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0},   "scale":{"x":1, "y":1, "z":1}}],
+         //ecrou central : bleu a droite, rouge a gauche (sens de filetage)
+         ["rw1_wheelnut_blue", ["wheel_FR","wheelhub_FR"], [], {"pos":{"x":-0.5270, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+         ["rw1_wheelnut_red", ["wheel_FL","wheelhub_FL"], [], {"pos":{"x": 0.5270, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0},   "scale":{"x":1, "y":1, "z":1}}],
+    ],
+    "nodes": [
+        ["id", "posX", "posY", "posZ"],
+        {"collision":true},
+        {"selfCollision":true},
+        {"nodeWeight":5.0},
+        {"nodeMaterial":"|NM_METAL"},
+        {"chemEnergy":200,"burnRate":0.5,"flashPoint":300,"smokePoint":200,"selfIgnition":0,"specHeat":1},
+        {"frictionCoef":0.5},
+        {"group":"wheelhub_FR"},
+        ["fw1r", -0.33, 0.0, 0.0, {"staticCollision":false}],
+        ["fw1rr", -0.60, 0.0, 0.0, {"staticCollision":false}],
+        {"group":"wheelhub_FL"},
+        ["fw1l", 0.33, 0.0, 0.0, {"staticCollision":false}],
+        ["fw1ll", 0.60, 0.0, 0.0, {"staticCollision":false}],
+        {"chemEnergy":false,"burnRate":false,"flashPoint":false,"smokePoint":false,"selfIgnition":false,"specHeat":false},
+        {"group":""},
+    ],
+    "beams": [
+        ["id1:", "id2:"],
+        {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+        {"breakGroup":""},
+        {"beamDeform":78500,"beamStrength":434000},
+        {"beamSpring":3501000,"beamDamp":25},
+        ["fw1r","fw1rr"],
+        ["fw1l","fw1ll"],
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+    "pressureWheels": [
+        ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+        {"disableMeshBreaking":false,"disableHubMeshBreaking":false,"enableHubcaps":false,"hasTire":false},
+        {"hubRadius":0.245},
+        {"wheelOffset":-0.0060},
+        {"hubWidth":0.338},
+        {"numRays":16},
+        {"hubTreadBeamSpring":990900, "hubTreadBeamDamp":10},
+        {"hubPeripheryBeamSpring":990900, "hubPeripheryBeamDamp":10},
+        {"hubSideBeamSpring":1501000, "hubSideBeamDamp":10},
+        {"hubNodeWeight":0.46},
+        {"hubNodeMaterial":"|NM_METAL"},
+        {"hubFrictionCoef":0.5},
+        {"hubBeamDeform":43600, "hubBeamStrength":78000},
+    ],
+},
+//Soft Slick : valeurs du slick officiel tire_F_295_35_19_race ; changent rayon, largeur, masse, adherence (x 1.04), sculpture et tendrete
+"tire_F_29_71_18_selecta_soft": {
+    "information":{"authors":"Raceware","name":"Selecta Endurance 29/71-18 Soft Slick Front Tires","value":900},
+    "slotType" : "tire_F_rw1_18x125",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["rw1_tire_F_soft", ["wheel_FR","tire_FR"], [], {"pos":{"x":-0.4710, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+        ["rw1_tire_F_soft", ["wheel_FL","tire_FL"], [], {"pos":{"x":0.4710, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$tirepressure_F", "range", "psi", "Wheels", 26, 0, 50, "Tire Pressure", "Relative to atmospheric pressure", {"subCategory":"Front"}],
+    ],
+    "pressureWheels": [
+        ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+        {"disableMeshBreaking":false,"disableHubMeshBreaking":false},
+        {"hasTire":true},
+        {"enableTireReinfBeams":false},
+        {"enableTireLbeams":true},
+        {"enableTireSideReinfBeams":false},
+        {"enableTreadReinfBeams":true},
+        {"enableTirePeripheryReinfBeams":true},
+
+        //general settings
+        {"radius":0.355},
+        {"tireWidth":0.290},
+
+        //tire options
+        {"wheelSideBeamSpring":"$=$tirepressure_F*480","wheelSideBeamDamp":30},
+        {"wheelSideBeamSpringExpansion":381000,"wheelSideBeamDampExpansion":50},
+        {"wheelSideTransitionZone":0.12,"wheelSideBeamPrecompression":0.975},
+
+        {"wheelReinfBeamSpring":40000,"wheelReinfBeamDamp":205},
+        {"wheelReinfBeamDampCutoffHz":300,"wheelReinfBeamPrecompression":0.98},
+
+        {"wheelTreadBeamSpring":161000,"wheelTreadBeamDamp":135},
+        {"wheelTreadBeamDampCutoffHz":250,"wheelTreadBeamPrecompression":0.98},
+
+        {"wheelTreadReinfBeamSpring":161000,"wheelTreadReinfBeamDamp":135},
+        {"wheelTreadReinfBeamDampCutoffHz":250,"wheelTreadReinfBeamPrecompression":0.98},
+
+        {"wheelPeripheryBeamSpring":81000,"wheelPeripheryBeamDamp":80},
+        {"wheelPeripheryBeamDampCutoffHz":250,"wheelPeripheryBeamPrecompression":0.98},
+
+        {"wheelPeripheryReinfBeamSpring":81000,"wheelPeripheryReinfBeamDamp":80},
+        {"wheelPeripheryReinfBeamDampCutoffHz":250,"wheelPeripheryReinfBeamPrecompression":0.98},
+
+        //general tire values
+        {"nodeWeight":0.20},
+        {"nodeMaterial":"|NM_RUBBER"},
+        {"triangleCollision":false},
+        {"pressurePSI":"$tirepressure_F"},
+        {"dragCoef":5},
+
+        //groundmodel friction multipliers
+        {"frictionCoef":1.00},
+        {"slidingFrictionCoef":1.00},
+        {"stribeckExponent":1.4},
+        {"stribeckVelMult":3.0},
+        {"treadCoef":0},
+
+        //advanced friction values
+        {"noLoadCoef":1.810},
+        {"loadSensitivitySlope":0.00023},
+        {"fullLoadCoef":0.957},
+        {"softnessCoef":1},
+
+        //deform values
+        {"wheelSideBeamDeform":17000,"wheelSideBeamStrength":22000},
+        {"wheelTreadBeamDeform":12000,"wheelTreadBeamStrength":16000},
+        {"wheelPeripheryBeamDeform":55000,"wheelPeripheryBeamStrength":55000},
+    ],
+},
+//Medium Slick : valeurs du slick officiel tire_F_295_35_19_race ; changent rayon, largeur, masse, adherence (x 1), sculpture et tendrete
+"tire_F_29_71_18_selecta_medium": {
+    "information":{"authors":"Raceware","name":"Selecta Endurance 29/71-18 Medium Slick Front Tires","value":900},
+    "slotType" : "tire_F_rw1_18x125",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["rw1_tire_F_medium", ["wheel_FR","tire_FR"], [], {"pos":{"x":-0.4710, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+        ["rw1_tire_F_medium", ["wheel_FL","tire_FL"], [], {"pos":{"x":0.4710, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$tirepressure_F", "range", "psi", "Wheels", 26, 0, 50, "Tire Pressure", "Relative to atmospheric pressure", {"subCategory":"Front"}],
+    ],
+    "pressureWheels": [
+        ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+        {"disableMeshBreaking":false,"disableHubMeshBreaking":false},
+        {"hasTire":true},
+        {"enableTireReinfBeams":false},
+        {"enableTireLbeams":true},
+        {"enableTireSideReinfBeams":false},
+        {"enableTreadReinfBeams":true},
+        {"enableTirePeripheryReinfBeams":true},
+
+        //general settings
+        {"radius":0.355},
+        {"tireWidth":0.290},
+
+        //tire options
+        {"wheelSideBeamSpring":"$=$tirepressure_F*480","wheelSideBeamDamp":30},
+        {"wheelSideBeamSpringExpansion":381000,"wheelSideBeamDampExpansion":50},
+        {"wheelSideTransitionZone":0.12,"wheelSideBeamPrecompression":0.975},
+
+        {"wheelReinfBeamSpring":40000,"wheelReinfBeamDamp":205},
+        {"wheelReinfBeamDampCutoffHz":300,"wheelReinfBeamPrecompression":0.98},
+
+        {"wheelTreadBeamSpring":161000,"wheelTreadBeamDamp":135},
+        {"wheelTreadBeamDampCutoffHz":250,"wheelTreadBeamPrecompression":0.98},
+
+        {"wheelTreadReinfBeamSpring":161000,"wheelTreadReinfBeamDamp":135},
+        {"wheelTreadReinfBeamDampCutoffHz":250,"wheelTreadReinfBeamPrecompression":0.98},
+
+        {"wheelPeripheryBeamSpring":81000,"wheelPeripheryBeamDamp":80},
+        {"wheelPeripheryBeamDampCutoffHz":250,"wheelPeripheryBeamPrecompression":0.98},
+
+        {"wheelPeripheryReinfBeamSpring":81000,"wheelPeripheryReinfBeamDamp":80},
+        {"wheelPeripheryReinfBeamDampCutoffHz":250,"wheelPeripheryReinfBeamPrecompression":0.98},
+
+        //general tire values
+        {"nodeWeight":0.20},
+        {"nodeMaterial":"|NM_RUBBER"},
+        {"triangleCollision":false},
+        {"pressurePSI":"$tirepressure_F"},
+        {"dragCoef":5},
+
+        //groundmodel friction multipliers
+        {"frictionCoef":1.00},
+        {"slidingFrictionCoef":1.00},
+        {"stribeckExponent":1.4},
+        {"stribeckVelMult":3.0},
+        {"treadCoef":0},
+
+        //advanced friction values
+        {"noLoadCoef":1.740},
+        {"loadSensitivitySlope":0.00023},
+        {"fullLoadCoef":0.920},
+        {"softnessCoef":0.9},
+
+        //deform values
+        {"wheelSideBeamDeform":17000,"wheelSideBeamStrength":22000},
+        {"wheelTreadBeamDeform":12000,"wheelTreadBeamStrength":16000},
+        {"wheelPeripheryBeamDeform":55000,"wheelPeripheryBeamStrength":55000},
+    ],
+},
+//Hard Slick : valeurs du slick officiel tire_F_295_35_19_race ; changent rayon, largeur, masse, adherence (x 0.965), sculpture et tendrete
+"tire_F_29_71_18_selecta_hard": {
+    "information":{"authors":"Raceware","name":"Selecta Endurance 29/71-18 Hard Slick Front Tires","value":900},
+    "slotType" : "tire_F_rw1_18x125",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["rw1_tire_F_hard", ["wheel_FR","tire_FR"], [], {"pos":{"x":-0.4710, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+        ["rw1_tire_F_hard", ["wheel_FL","tire_FL"], [], {"pos":{"x":0.4710, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$tirepressure_F", "range", "psi", "Wheels", 26, 0, 50, "Tire Pressure", "Relative to atmospheric pressure", {"subCategory":"Front"}],
+    ],
+    "pressureWheels": [
+        ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+        {"disableMeshBreaking":false,"disableHubMeshBreaking":false},
+        {"hasTire":true},
+        {"enableTireReinfBeams":false},
+        {"enableTireLbeams":true},
+        {"enableTireSideReinfBeams":false},
+        {"enableTreadReinfBeams":true},
+        {"enableTirePeripheryReinfBeams":true},
+
+        //general settings
+        {"radius":0.355},
+        {"tireWidth":0.290},
+
+        //tire options
+        {"wheelSideBeamSpring":"$=$tirepressure_F*480","wheelSideBeamDamp":30},
+        {"wheelSideBeamSpringExpansion":381000,"wheelSideBeamDampExpansion":50},
+        {"wheelSideTransitionZone":0.12,"wheelSideBeamPrecompression":0.975},
+
+        {"wheelReinfBeamSpring":40000,"wheelReinfBeamDamp":205},
+        {"wheelReinfBeamDampCutoffHz":300,"wheelReinfBeamPrecompression":0.98},
+
+        {"wheelTreadBeamSpring":161000,"wheelTreadBeamDamp":135},
+        {"wheelTreadBeamDampCutoffHz":250,"wheelTreadBeamPrecompression":0.98},
+
+        {"wheelTreadReinfBeamSpring":161000,"wheelTreadReinfBeamDamp":135},
+        {"wheelTreadReinfBeamDampCutoffHz":250,"wheelTreadReinfBeamPrecompression":0.98},
+
+        {"wheelPeripheryBeamSpring":81000,"wheelPeripheryBeamDamp":80},
+        {"wheelPeripheryBeamDampCutoffHz":250,"wheelPeripheryBeamPrecompression":0.98},
+
+        {"wheelPeripheryReinfBeamSpring":81000,"wheelPeripheryReinfBeamDamp":80},
+        {"wheelPeripheryReinfBeamDampCutoffHz":250,"wheelPeripheryReinfBeamPrecompression":0.98},
+
+        //general tire values
+        {"nodeWeight":0.20},
+        {"nodeMaterial":"|NM_RUBBER"},
+        {"triangleCollision":false},
+        {"pressurePSI":"$tirepressure_F"},
+        {"dragCoef":5},
+
+        //groundmodel friction multipliers
+        {"frictionCoef":1.00},
+        {"slidingFrictionCoef":1.00},
+        {"stribeckExponent":1.4},
+        {"stribeckVelMult":3.0},
+        {"treadCoef":0},
+
+        //advanced friction values
+        {"noLoadCoef":1.679},
+        {"loadSensitivitySlope":0.00023},
+        {"fullLoadCoef":0.888},
+        {"softnessCoef":0.8},
+
+        //deform values
+        {"wheelSideBeamDeform":17000,"wheelSideBeamStrength":22000},
+        {"wheelTreadBeamDeform":12000,"wheelTreadBeamStrength":16000},
+        {"wheelPeripheryBeamDeform":55000,"wheelPeripheryBeamStrength":55000},
+    ],
+},
+//Intermediate : valeurs du slick officiel tire_F_295_35_19_race ; changent rayon, largeur, masse, adherence (x 0.9), sculpture et tendrete
+"tire_F_29_71_18_selecta_inter": {
+    "information":{"authors":"Raceware","name":"Selecta Endurance 29/71-18 Intermediate Front Tires","value":900},
+    "slotType" : "tire_F_rw1_18x125",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["rw1_tire_F_inter_r", ["wheel_FR","tire_FR"], [], {"pos":{"x":-0.4710, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+        ["rw1_tire_F_inter_l", ["wheel_FL","tire_FL"], [], {"pos":{"x":0.4710, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$tirepressure_F", "range", "psi", "Wheels", 26, 0, 50, "Tire Pressure", "Relative to atmospheric pressure", {"subCategory":"Front"}],
+    ],
+    "pressureWheels": [
+        ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+        {"disableMeshBreaking":false,"disableHubMeshBreaking":false},
+        {"hasTire":true},
+        {"enableTireReinfBeams":false},
+        {"enableTireLbeams":true},
+        {"enableTireSideReinfBeams":false},
+        {"enableTreadReinfBeams":true},
+        {"enableTirePeripheryReinfBeams":true},
+
+        //general settings
+        {"radius":0.355},
+        {"tireWidth":0.290},
+
+        //tire options
+        {"wheelSideBeamSpring":"$=$tirepressure_F*480","wheelSideBeamDamp":30},
+        {"wheelSideBeamSpringExpansion":381000,"wheelSideBeamDampExpansion":50},
+        {"wheelSideTransitionZone":0.12,"wheelSideBeamPrecompression":0.975},
+
+        {"wheelReinfBeamSpring":40000,"wheelReinfBeamDamp":205},
+        {"wheelReinfBeamDampCutoffHz":300,"wheelReinfBeamPrecompression":0.98},
+
+        {"wheelTreadBeamSpring":161000,"wheelTreadBeamDamp":135},
+        {"wheelTreadBeamDampCutoffHz":250,"wheelTreadBeamPrecompression":0.98},
+
+        {"wheelTreadReinfBeamSpring":161000,"wheelTreadReinfBeamDamp":135},
+        {"wheelTreadReinfBeamDampCutoffHz":250,"wheelTreadReinfBeamPrecompression":0.98},
+
+        {"wheelPeripheryBeamSpring":81000,"wheelPeripheryBeamDamp":80},
+        {"wheelPeripheryBeamDampCutoffHz":250,"wheelPeripheryBeamPrecompression":0.98},
+
+        {"wheelPeripheryReinfBeamSpring":81000,"wheelPeripheryReinfBeamDamp":80},
+        {"wheelPeripheryReinfBeamDampCutoffHz":250,"wheelPeripheryReinfBeamPrecompression":0.98},
+
+        //general tire values
+        {"nodeWeight":0.20},
+        {"nodeMaterial":"|NM_RUBBER"},
+        {"triangleCollision":false},
+        {"pressurePSI":"$tirepressure_F"},
+        {"dragCoef":5},
+
+        //groundmodel friction multipliers
+        {"frictionCoef":1.00},
+        {"slidingFrictionCoef":1.00},
+        {"stribeckExponent":1.4},
+        {"stribeckVelMult":3.0},
+        {"treadCoef":0.5},
+
+        //advanced friction values
+        {"noLoadCoef":1.566},
+        {"loadSensitivitySlope":0.00023},
+        {"fullLoadCoef":0.828},
+        {"softnessCoef":1},
+
+        //deform values
+        {"wheelSideBeamDeform":17000,"wheelSideBeamStrength":22000},
+        {"wheelTreadBeamDeform":12000,"wheelTreadBeamStrength":16000},
+        {"wheelPeripheryBeamDeform":55000,"wheelPeripheryBeamStrength":55000},
+    ],
+},
+//Wet : valeurs du slick officiel tire_F_295_35_19_race ; changent rayon, largeur, masse, adherence (x 0.82), sculpture et tendrete
+"tire_F_29_71_18_selecta_wet": {
+    "information":{"authors":"Raceware","name":"Selecta Endurance 29/71-18 Wet Front Tires","value":900},
+    "slotType" : "tire_F_rw1_18x125",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["rw1_tire_F_wet_r", ["wheel_FR","tire_FR"], [], {"pos":{"x":-0.4710, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+        ["rw1_tire_F_wet_l", ["wheel_FL","tire_FL"], [], {"pos":{"x":0.4710, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$tirepressure_F", "range", "psi", "Wheels", 26, 0, 50, "Tire Pressure", "Relative to atmospheric pressure", {"subCategory":"Front"}],
+    ],
+    "pressureWheels": [
+        ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+        {"disableMeshBreaking":false,"disableHubMeshBreaking":false},
+        {"hasTire":true},
+        {"enableTireReinfBeams":false},
+        {"enableTireLbeams":true},
+        {"enableTireSideReinfBeams":false},
+        {"enableTreadReinfBeams":true},
+        {"enableTirePeripheryReinfBeams":true},
+
+        //general settings
+        {"radius":0.355},
+        {"tireWidth":0.290},
+
+        //tire options
+        {"wheelSideBeamSpring":"$=$tirepressure_F*480","wheelSideBeamDamp":30},
+        {"wheelSideBeamSpringExpansion":381000,"wheelSideBeamDampExpansion":50},
+        {"wheelSideTransitionZone":0.12,"wheelSideBeamPrecompression":0.975},
+
+        {"wheelReinfBeamSpring":40000,"wheelReinfBeamDamp":205},
+        {"wheelReinfBeamDampCutoffHz":300,"wheelReinfBeamPrecompression":0.98},
+
+        {"wheelTreadBeamSpring":161000,"wheelTreadBeamDamp":135},
+        {"wheelTreadBeamDampCutoffHz":250,"wheelTreadBeamPrecompression":0.98},
+
+        {"wheelTreadReinfBeamSpring":161000,"wheelTreadReinfBeamDamp":135},
+        {"wheelTreadReinfBeamDampCutoffHz":250,"wheelTreadReinfBeamPrecompression":0.98},
+
+        {"wheelPeripheryBeamSpring":81000,"wheelPeripheryBeamDamp":80},
+        {"wheelPeripheryBeamDampCutoffHz":250,"wheelPeripheryBeamPrecompression":0.98},
+
+        {"wheelPeripheryReinfBeamSpring":81000,"wheelPeripheryReinfBeamDamp":80},
+        {"wheelPeripheryReinfBeamDampCutoffHz":250,"wheelPeripheryReinfBeamPrecompression":0.98},
+
+        //general tire values
+        {"nodeWeight":0.20},
+        {"nodeMaterial":"|NM_RUBBER"},
+        {"triangleCollision":false},
+        {"pressurePSI":"$tirepressure_F"},
+        {"dragCoef":5},
+
+        //groundmodel friction multipliers
+        {"frictionCoef":1.00},
+        {"slidingFrictionCoef":1.00},
+        {"stribeckExponent":1.4},
+        {"stribeckVelMult":3.0},
+        {"treadCoef":0.9},
+
+        //advanced friction values
+        {"noLoadCoef":1.427},
+        {"loadSensitivitySlope":0.00023},
+        {"fullLoadCoef":0.754},
+        {"softnessCoef":1},
+
+        //deform values
+        {"wheelSideBeamDeform":17000,"wheelSideBeamStrength":22000},
+        {"wheelTreadBeamDeform":12000,"wheelTreadBeamStrength":16000},
+        {"wheelPeripheryBeamDeform":55000,"wheelPeripheryBeamStrength":55000},
+    ],
+},
+"rw1_wheel_dreid_18x14_R": {
+    "information":{"authors":"Raceware","name":"Dreid Endurance Centerlock 18x14 Rear Wheels","value":3200},
+    "slotType" : "wheel_R_5",
+    "slots": [
+        ["type", "default", "description"],
+        ["tire_R_rw1_18x14","tire_R_34_71_18_selecta_medium", "Rear Tires"],
+    ],
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["rw1_wheel_R", ["wheel_RR","wheelhub_RR"], [], {"pos":{"x":-0.4620, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+         ["rw1_wheel_R", ["wheel_RL","wheelhub_RL"], [], {"pos":{"x": 0.4620, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0},   "scale":{"x":1, "y":1, "z":1}}],
+         //ecrou central : bleu a droite, rouge a gauche (sens de filetage)
+         ["rw1_wheelnut_blue", ["wheel_RR","wheelhub_RR"], [], {"pos":{"x":-0.5620, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+         ["rw1_wheelnut_red", ["wheel_RL","wheelhub_RL"], [], {"pos":{"x": 0.5620, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0},   "scale":{"x":1, "y":1, "z":1}}],
+    ],
+    "nodes": [
+        ["id", "posX", "posY", "posZ"],
+        {"collision":true},
+        {"selfCollision":true},
+        {"nodeWeight":5.0},
+        {"nodeMaterial":"|NM_METAL"},
+        {"chemEnergy":200,"burnRate":0.5,"flashPoint":300,"smokePoint":200,"selfIgnition":0,"specHeat":1},
+        {"frictionCoef":0.5},
+        {"group":"wheelhub_RR"},
+        ["rw1r", -0.33, 0.0, 0.0, {"staticCollision":false}],
+        ["rw1rr", -0.60, 0.0, 0.0, {"staticCollision":false}],
+        {"group":"wheelhub_RL"},
+        ["rw1l", 0.33, 0.0, 0.0, {"staticCollision":false}],
+        ["rw1ll", 0.60, 0.0, 0.0, {"staticCollision":false}],
+        {"chemEnergy":false,"burnRate":false,"flashPoint":false,"smokePoint":false,"selfIgnition":false,"specHeat":false},
+        {"group":""},
+    ],
+    "beams": [
+        ["id1:", "id2:"],
+        {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+        {"breakGroup":""},
+        {"beamDeform":78500,"beamStrength":434000},
+        {"beamSpring":3501000,"beamDamp":25},
+        ["rw1r","rw1rr"],
+        ["rw1l","rw1ll"],
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+    "pressureWheels": [
+        ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+        {"disableMeshBreaking":false,"disableHubMeshBreaking":false,"enableHubcaps":false,"hasTire":false},
+        {"hubRadius":0.245},
+        {"wheelOffset":0.0030},
+        {"hubWidth":0.376},
+        {"numRays":16},
+        {"hubTreadBeamSpring":1101000, "hubTreadBeamDamp":10},
+        {"hubPeripheryBeamSpring":1101000, "hubPeripheryBeamDamp":10},
+        {"hubSideBeamSpring":1751000, "hubSideBeamDamp":10},
+        {"hubNodeWeight":0.56},
+        {"hubNodeMaterial":"|NM_METAL"},
+        {"hubFrictionCoef":0.5},
+        {"hubBeamDeform":43600, "hubBeamStrength":78000},
+    ],
+},
+//Soft Slick : valeurs du slick officiel tire_R_345_35_19_race ; changent rayon, largeur, masse, adherence (x 1.04), sculpture et tendrete
+"tire_R_34_71_18_selecta_soft": {
+    "information":{"authors":"Raceware","name":"Selecta Endurance 34/71-18 Soft Slick Rear Tires","value":900},
+    "slotType" : "tire_R_rw1_18x14",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["rw1_tire_R_soft", ["wheel_RR","tire_RR"], [], {"pos":{"x":-0.4620, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+        ["rw1_tire_R_soft", ["wheel_RL","tire_RL"], [], {"pos":{"x":0.4620, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$tirepressure_R", "range", "psi", "Wheels", 28, 0, 50, "Tire Pressure", "Relative to atmospheric pressure", {"subCategory":"Rear"}],
+    ],
+    "pressureWheels": [
+        ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+        {"disableMeshBreaking":false,"disableHubMeshBreaking":false},
+        {"hasTire":true},
+        {"enableTireReinfBeams":false},
+        {"enableTireLbeams":true},
+        {"enableTireSideReinfBeams":false},
+        {"enableTreadReinfBeams":true},
+        {"enableTirePeripheryReinfBeams":true},
+
+        //general settings
+        {"radius":0.355},
+        {"tireWidth":0.340},
+
+        //tire options
+        {"wheelSideBeamSpring":"$=$tirepressure_R*400","wheelSideBeamDamp":30},
+        {"wheelSideBeamSpringExpansion":451000,"wheelSideBeamDampExpansion":50},
+        {"wheelSideTransitionZone":0.12,"wheelSideBeamPrecompression":0.97},
+
+        {"wheelReinfBeamSpring":55000,"wheelReinfBeamDamp":240},
+        {"wheelReinfBeamDampCutoffHz":300,"wheelReinfBeamPrecompression":0.98},
+
+        {"wheelTreadBeamSpring":241000,"wheelTreadBeamDamp":120},
+        {"wheelTreadBeamDampCutoffHz":250,"wheelTreadBeamPrecompression":0.98},
+
+        {"wheelTreadReinfBeamSpring":221000,"wheelTreadReinfBeamDamp":150},
+        {"wheelTreadReinfBeamDampCutoffHz":250,"wheelTreadReinfBeamPrecompression":0.98},
+
+        {"wheelPeripheryBeamSpring":71000,"wheelPeripheryBeamDamp":85},
+        {"wheelPeripheryBeamDampCutoffHz":250,"wheelPeripheryBeamPrecompression":0.98},
+
+        {"wheelPeripheryReinfBeamSpring":71000,"wheelPeripheryReinfBeamDamp":85},
+        {"wheelPeripheryReinfBeamDampCutoffHz":250,"wheelPeripheryReinfBeamPrecompression":0.98},
+
+        //general tire values
+        {"nodeWeight":0.23},
+        {"nodeMaterial":"|NM_RUBBER"},
+        {"triangleCollision":false},
+        {"pressurePSI":"$tirepressure_R"},
+        {"dragCoef":5},
+
+        //groundmodel friction multipliers
+        {"frictionCoef":1},
+        {"slidingFrictionCoef":1},
+        {"stribeckExponent":1.25},
+        {"stribeckVelMult":3.5},
+        {"treadCoef":0},
+
+        //advanced friction values
+        {"noLoadCoef":1.893},
+        {"loadSensitivitySlope":0.00018},
+        {"fullLoadCoef":0.988},
+        {"softnessCoef":1},
+
+        //deform values
+        {"wheelSideBeamDeform":17000,"wheelSideBeamStrength":22000},
+        {"wheelTreadBeamDeform":12000,"wheelTreadBeamStrength":16000},
+        {"wheelPeripheryBeamDeform":55000,"wheelPeripheryBeamStrength":55000},
+    ],
+},
+//Medium Slick : valeurs du slick officiel tire_R_345_35_19_race ; changent rayon, largeur, masse, adherence (x 1), sculpture et tendrete
+"tire_R_34_71_18_selecta_medium": {
+    "information":{"authors":"Raceware","name":"Selecta Endurance 34/71-18 Medium Slick Rear Tires","value":900},
+    "slotType" : "tire_R_rw1_18x14",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["rw1_tire_R_medium", ["wheel_RR","tire_RR"], [], {"pos":{"x":-0.4620, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+        ["rw1_tire_R_medium", ["wheel_RL","tire_RL"], [], {"pos":{"x":0.4620, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$tirepressure_R", "range", "psi", "Wheels", 28, 0, 50, "Tire Pressure", "Relative to atmospheric pressure", {"subCategory":"Rear"}],
+    ],
+    "pressureWheels": [
+        ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+        {"disableMeshBreaking":false,"disableHubMeshBreaking":false},
+        {"hasTire":true},
+        {"enableTireReinfBeams":false},
+        {"enableTireLbeams":true},
+        {"enableTireSideReinfBeams":false},
+        {"enableTreadReinfBeams":true},
+        {"enableTirePeripheryReinfBeams":true},
+
+        //general settings
+        {"radius":0.355},
+        {"tireWidth":0.340},
+
+        //tire options
+        {"wheelSideBeamSpring":"$=$tirepressure_R*400","wheelSideBeamDamp":30},
+        {"wheelSideBeamSpringExpansion":451000,"wheelSideBeamDampExpansion":50},
+        {"wheelSideTransitionZone":0.12,"wheelSideBeamPrecompression":0.97},
+
+        {"wheelReinfBeamSpring":55000,"wheelReinfBeamDamp":240},
+        {"wheelReinfBeamDampCutoffHz":300,"wheelReinfBeamPrecompression":0.98},
+
+        {"wheelTreadBeamSpring":241000,"wheelTreadBeamDamp":120},
+        {"wheelTreadBeamDampCutoffHz":250,"wheelTreadBeamPrecompression":0.98},
+
+        {"wheelTreadReinfBeamSpring":221000,"wheelTreadReinfBeamDamp":150},
+        {"wheelTreadReinfBeamDampCutoffHz":250,"wheelTreadReinfBeamPrecompression":0.98},
+
+        {"wheelPeripheryBeamSpring":71000,"wheelPeripheryBeamDamp":85},
+        {"wheelPeripheryBeamDampCutoffHz":250,"wheelPeripheryBeamPrecompression":0.98},
+
+        {"wheelPeripheryReinfBeamSpring":71000,"wheelPeripheryReinfBeamDamp":85},
+        {"wheelPeripheryReinfBeamDampCutoffHz":250,"wheelPeripheryReinfBeamPrecompression":0.98},
+
+        //general tire values
+        {"nodeWeight":0.23},
+        {"nodeMaterial":"|NM_RUBBER"},
+        {"triangleCollision":false},
+        {"pressurePSI":"$tirepressure_R"},
+        {"dragCoef":5},
+
+        //groundmodel friction multipliers
+        {"frictionCoef":1},
+        {"slidingFrictionCoef":1},
+        {"stribeckExponent":1.25},
+        {"stribeckVelMult":3.5},
+        {"treadCoef":0},
+
+        //advanced friction values
+        {"noLoadCoef":1.820},
+        {"loadSensitivitySlope":0.00018},
+        {"fullLoadCoef":0.950},
+        {"softnessCoef":0.9},
+
+        //deform values
+        {"wheelSideBeamDeform":17000,"wheelSideBeamStrength":22000},
+        {"wheelTreadBeamDeform":12000,"wheelTreadBeamStrength":16000},
+        {"wheelPeripheryBeamDeform":55000,"wheelPeripheryBeamStrength":55000},
+    ],
+},
+//Hard Slick : valeurs du slick officiel tire_R_345_35_19_race ; changent rayon, largeur, masse, adherence (x 0.965), sculpture et tendrete
+"tire_R_34_71_18_selecta_hard": {
+    "information":{"authors":"Raceware","name":"Selecta Endurance 34/71-18 Hard Slick Rear Tires","value":900},
+    "slotType" : "tire_R_rw1_18x14",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["rw1_tire_R_hard", ["wheel_RR","tire_RR"], [], {"pos":{"x":-0.4620, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+        ["rw1_tire_R_hard", ["wheel_RL","tire_RL"], [], {"pos":{"x":0.4620, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$tirepressure_R", "range", "psi", "Wheels", 28, 0, 50, "Tire Pressure", "Relative to atmospheric pressure", {"subCategory":"Rear"}],
+    ],
+    "pressureWheels": [
+        ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+        {"disableMeshBreaking":false,"disableHubMeshBreaking":false},
+        {"hasTire":true},
+        {"enableTireReinfBeams":false},
+        {"enableTireLbeams":true},
+        {"enableTireSideReinfBeams":false},
+        {"enableTreadReinfBeams":true},
+        {"enableTirePeripheryReinfBeams":true},
+
+        //general settings
+        {"radius":0.355},
+        {"tireWidth":0.340},
+
+        //tire options
+        {"wheelSideBeamSpring":"$=$tirepressure_R*400","wheelSideBeamDamp":30},
+        {"wheelSideBeamSpringExpansion":451000,"wheelSideBeamDampExpansion":50},
+        {"wheelSideTransitionZone":0.12,"wheelSideBeamPrecompression":0.97},
+
+        {"wheelReinfBeamSpring":55000,"wheelReinfBeamDamp":240},
+        {"wheelReinfBeamDampCutoffHz":300,"wheelReinfBeamPrecompression":0.98},
+
+        {"wheelTreadBeamSpring":241000,"wheelTreadBeamDamp":120},
+        {"wheelTreadBeamDampCutoffHz":250,"wheelTreadBeamPrecompression":0.98},
+
+        {"wheelTreadReinfBeamSpring":221000,"wheelTreadReinfBeamDamp":150},
+        {"wheelTreadReinfBeamDampCutoffHz":250,"wheelTreadReinfBeamPrecompression":0.98},
+
+        {"wheelPeripheryBeamSpring":71000,"wheelPeripheryBeamDamp":85},
+        {"wheelPeripheryBeamDampCutoffHz":250,"wheelPeripheryBeamPrecompression":0.98},
+
+        {"wheelPeripheryReinfBeamSpring":71000,"wheelPeripheryReinfBeamDamp":85},
+        {"wheelPeripheryReinfBeamDampCutoffHz":250,"wheelPeripheryReinfBeamPrecompression":0.98},
+
+        //general tire values
+        {"nodeWeight":0.23},
+        {"nodeMaterial":"|NM_RUBBER"},
+        {"triangleCollision":false},
+        {"pressurePSI":"$tirepressure_R"},
+        {"dragCoef":5},
+
+        //groundmodel friction multipliers
+        {"frictionCoef":1},
+        {"slidingFrictionCoef":1},
+        {"stribeckExponent":1.25},
+        {"stribeckVelMult":3.5},
+        {"treadCoef":0},
+
+        //advanced friction values
+        {"noLoadCoef":1.756},
+        {"loadSensitivitySlope":0.00018},
+        {"fullLoadCoef":0.917},
+        {"softnessCoef":0.8},
+
+        //deform values
+        {"wheelSideBeamDeform":17000,"wheelSideBeamStrength":22000},
+        {"wheelTreadBeamDeform":12000,"wheelTreadBeamStrength":16000},
+        {"wheelPeripheryBeamDeform":55000,"wheelPeripheryBeamStrength":55000},
+    ],
+},
+//Intermediate : valeurs du slick officiel tire_R_345_35_19_race ; changent rayon, largeur, masse, adherence (x 0.9), sculpture et tendrete
+"tire_R_34_71_18_selecta_inter": {
+    "information":{"authors":"Raceware","name":"Selecta Endurance 34/71-18 Intermediate Rear Tires","value":900},
+    "slotType" : "tire_R_rw1_18x14",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["rw1_tire_R_inter_r", ["wheel_RR","tire_RR"], [], {"pos":{"x":-0.4620, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+        ["rw1_tire_R_inter_l", ["wheel_RL","tire_RL"], [], {"pos":{"x":0.4620, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$tirepressure_R", "range", "psi", "Wheels", 28, 0, 50, "Tire Pressure", "Relative to atmospheric pressure", {"subCategory":"Rear"}],
+    ],
+    "pressureWheels": [
+        ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+        {"disableMeshBreaking":false,"disableHubMeshBreaking":false},
+        {"hasTire":true},
+        {"enableTireReinfBeams":false},
+        {"enableTireLbeams":true},
+        {"enableTireSideReinfBeams":false},
+        {"enableTreadReinfBeams":true},
+        {"enableTirePeripheryReinfBeams":true},
+
+        //general settings
+        {"radius":0.355},
+        {"tireWidth":0.340},
+
+        //tire options
+        {"wheelSideBeamSpring":"$=$tirepressure_R*400","wheelSideBeamDamp":30},
+        {"wheelSideBeamSpringExpansion":451000,"wheelSideBeamDampExpansion":50},
+        {"wheelSideTransitionZone":0.12,"wheelSideBeamPrecompression":0.97},
+
+        {"wheelReinfBeamSpring":55000,"wheelReinfBeamDamp":240},
+        {"wheelReinfBeamDampCutoffHz":300,"wheelReinfBeamPrecompression":0.98},
+
+        {"wheelTreadBeamSpring":241000,"wheelTreadBeamDamp":120},
+        {"wheelTreadBeamDampCutoffHz":250,"wheelTreadBeamPrecompression":0.98},
+
+        {"wheelTreadReinfBeamSpring":221000,"wheelTreadReinfBeamDamp":150},
+        {"wheelTreadReinfBeamDampCutoffHz":250,"wheelTreadReinfBeamPrecompression":0.98},
+
+        {"wheelPeripheryBeamSpring":71000,"wheelPeripheryBeamDamp":85},
+        {"wheelPeripheryBeamDampCutoffHz":250,"wheelPeripheryBeamPrecompression":0.98},
+
+        {"wheelPeripheryReinfBeamSpring":71000,"wheelPeripheryReinfBeamDamp":85},
+        {"wheelPeripheryReinfBeamDampCutoffHz":250,"wheelPeripheryReinfBeamPrecompression":0.98},
+
+        //general tire values
+        {"nodeWeight":0.23},
+        {"nodeMaterial":"|NM_RUBBER"},
+        {"triangleCollision":false},
+        {"pressurePSI":"$tirepressure_R"},
+        {"dragCoef":5},
+
+        //groundmodel friction multipliers
+        {"frictionCoef":1},
+        {"slidingFrictionCoef":1},
+        {"stribeckExponent":1.25},
+        {"stribeckVelMult":3.5},
+        {"treadCoef":0.5},
+
+        //advanced friction values
+        {"noLoadCoef":1.638},
+        {"loadSensitivitySlope":0.00018},
+        {"fullLoadCoef":0.855},
+        {"softnessCoef":1},
+
+        //deform values
+        {"wheelSideBeamDeform":17000,"wheelSideBeamStrength":22000},
+        {"wheelTreadBeamDeform":12000,"wheelTreadBeamStrength":16000},
+        {"wheelPeripheryBeamDeform":55000,"wheelPeripheryBeamStrength":55000},
+    ],
+},
+//Wet : valeurs du slick officiel tire_R_345_35_19_race ; changent rayon, largeur, masse, adherence (x 0.82), sculpture et tendrete
+"tire_R_34_71_18_selecta_wet": {
+    "information":{"authors":"Raceware","name":"Selecta Endurance 34/71-18 Wet Rear Tires","value":900},
+    "slotType" : "tire_R_rw1_18x14",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["rw1_tire_R_wet_r", ["wheel_RR","tire_RR"], [], {"pos":{"x":-0.4620, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":180}, "scale":{"x":1, "y":1, "z":1}}],
+        ["rw1_tire_R_wet_l", ["wheel_RL","tire_RL"], [], {"pos":{"x":0.4620, "y":0.0, "z":0.0}, "rot":{"x":0, "y":0, "z":0}, "scale":{"x":1, "y":1, "z":1}}],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$tirepressure_R", "range", "psi", "Wheels", 28, 0, 50, "Tire Pressure", "Relative to atmospheric pressure", {"subCategory":"Rear"}],
+    ],
+    "pressureWheels": [
+        ["name","hubGroup","group","node1:","node2:","nodeS","nodeArm:","wheelDir"],
+        {"disableMeshBreaking":false,"disableHubMeshBreaking":false},
+        {"hasTire":true},
+        {"enableTireReinfBeams":false},
+        {"enableTireLbeams":true},
+        {"enableTireSideReinfBeams":false},
+        {"enableTreadReinfBeams":true},
+        {"enableTirePeripheryReinfBeams":true},
+
+        //general settings
+        {"radius":0.355},
+        {"tireWidth":0.340},
+
+        //tire options
+        {"wheelSideBeamSpring":"$=$tirepressure_R*400","wheelSideBeamDamp":30},
+        {"wheelSideBeamSpringExpansion":451000,"wheelSideBeamDampExpansion":50},
+        {"wheelSideTransitionZone":0.12,"wheelSideBeamPrecompression":0.97},
+
+        {"wheelReinfBeamSpring":55000,"wheelReinfBeamDamp":240},
+        {"wheelReinfBeamDampCutoffHz":300,"wheelReinfBeamPrecompression":0.98},
+
+        {"wheelTreadBeamSpring":241000,"wheelTreadBeamDamp":120},
+        {"wheelTreadBeamDampCutoffHz":250,"wheelTreadBeamPrecompression":0.98},
+
+        {"wheelTreadReinfBeamSpring":221000,"wheelTreadReinfBeamDamp":150},
+        {"wheelTreadReinfBeamDampCutoffHz":250,"wheelTreadReinfBeamPrecompression":0.98},
+
+        {"wheelPeripheryBeamSpring":71000,"wheelPeripheryBeamDamp":85},
+        {"wheelPeripheryBeamDampCutoffHz":250,"wheelPeripheryBeamPrecompression":0.98},
+
+        {"wheelPeripheryReinfBeamSpring":71000,"wheelPeripheryReinfBeamDamp":85},
+        {"wheelPeripheryReinfBeamDampCutoffHz":250,"wheelPeripheryReinfBeamPrecompression":0.98},
+
+        //general tire values
+        {"nodeWeight":0.23},
+        {"nodeMaterial":"|NM_RUBBER"},
+        {"triangleCollision":false},
+        {"pressurePSI":"$tirepressure_R"},
+        {"dragCoef":5},
+
+        //groundmodel friction multipliers
+        {"frictionCoef":1},
+        {"slidingFrictionCoef":1},
+        {"stribeckExponent":1.25},
+        {"stribeckVelMult":3.5},
+        {"treadCoef":0.9},
+
+        //advanced friction values
+        {"noLoadCoef":1.492},
+        {"loadSensitivitySlope":0.00018},
+        {"fullLoadCoef":0.779},
+        {"softnessCoef":1},
+
+        //deform values
+        {"wheelSideBeamDeform":17000,"wheelSideBeamStrength":22000},
+        {"wheelTreadBeamDeform":12000,"wheelTreadBeamStrength":16000},
+        {"wheelPeripheryBeamDeform":55000,"wheelPeripheryBeamStrength":55000},
+    ],
+},
+}

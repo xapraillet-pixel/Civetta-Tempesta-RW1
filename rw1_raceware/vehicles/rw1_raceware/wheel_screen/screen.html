@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<!-- RW1 steering wheel display, 1024 x 600. Fed by lua/controller/rw1_wheel.lua through update(data), about 25 times per second. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RW1 wheel display</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  b { font-weight: 700; }
+  html, body { width: 1024px; height: 600px; overflow: hidden; background: #000; }
+  body { font-family: "Roboto Condensed", "Arial Narrow", Arial, sans-serif; font-weight: 700; color: #f2f2ee; font-variant-numeric: tabular-nums; }
+  #all { position: relative; width: 1024px; height: 600px; background: #000; }
+
+  #rev { position: absolute; left: 0; top: 0; width: 1024px; height: 36px; background: #1c1f22; }
+  #rev span { position: absolute; top: 0; height: 36px; border-left: 3px solid #000; padding-left: 6px; font-size: 28px; line-height: 36px; color: #fff; text-shadow: 0 0 5px #000, 0 0 5px #000; }
+  #revfill { height: 36px; width: 0; background: #f2f2ee; }
+  #revfill.hot { background: #ff3b1f; }
+
+  #head { position: absolute; left: 0; top: 36px; width: 1024px; height: 46px; padding: 0 18px; display: flex; align-items: center; border-bottom: 2px solid #3a3e42; }
+  #title { font-size: 34px; }
+  #dots { margin-left: 18px; display: flex; }
+  #dots i { width: 14px; height: 6px; margin-right: 6px; background: #3a3e42; }
+  #dots i.on { background: #ff8a14; }
+  #lamps { width: 190px; margin-left: 12px; font-size: 26px; white-space: nowrap; color: #2a2e31; }
+  #lamps span { margin-right: 10px; } #lamps .t { color: #3ddc4a; } #lamps .lo { color: #3ddc4a; } #lamps .hi { color: #38a4ff; } #lamps .ra { color: #ff8a14; }
+  #chips { flex: 1; display: flex; justify-content: center; }
+  .chip { font-size: 28px; line-height: 36px; padding: 0 12px; margin: 0 4px; color: #000; background: #ffd21f; }
+  .chip.blue { background: #38a4ff; } .chip.red { background: #ff3b1f; color: #fff; } .chip.white { background: #f2f2ee; }
+  #mini { font-size: 38px; white-space: nowrap; }
+  #mini b { color: #ffd21f; margin-right: 18px; }
+  #mini small { font-size: 22px; color: #a9aeb2; }
+
+  #main { position: absolute; left: 0; top: 82px; width: 1024px; height: 412px; }
+  .c { position: absolute; border-right: 2px solid #3a3e42; border-bottom: 2px solid #3a3e42; padding: 8px 16px; overflow: hidden; }
+  .c h2 { font-size: 24px; color: #a9aeb2; font-weight: 700; white-space: nowrap; }
+  .c p { font-size: 62px; line-height: 68px; white-space: nowrap; }
+  .c p small { font-size: 28px; color: #a9aeb2; margin-left: 8px; }
+  .c.mid { text-align: center; }
+  .c.big p { font-size: 118px; line-height: 122px; }
+  .gear { font-size: 270px !important; line-height: 262px !important; color: #ffd21f; }
+  .g2 { font-size: 200px !important; line-height: 154px !important; color: #ffd21f; }
+  .rpm { font-size: 92px !important; line-height: 88px !important; }
+  .rpm.hot { color: #ff5a3c; }
+  .sys { position: absolute; width: 341px; height: 50px; padding: 0 16px; font-size: 28px; line-height: 50px; display: flex; justify-content: space-between; border-right: 2px solid #3a3e42; border-bottom: 2px solid #3a3e42; }
+  .fl { height: 44px; padding: 0 16px; font-size: 32px; line-height: 44px; border-bottom: 1px solid #24282b; }
+  .fit { font-size: 48px !important; }
+  .good { color: #3ddc4a; } .bad { color: #ff5a3c; } .warn { color: #ffd21f; } .cold { color: #56b4ff; } .dim { color: #7c8286; }
+  .bar { position: relative; height: 20px; margin-top: 0; background: #24282b; }
+  .bar i { position: absolute; top: 0; height: 20px; background: #38a4ff; }
+  .bar u { position: absolute; top: -4px; height: 24px; width: 3px; background: #f2f2ee; }
+
+  .rows { position: absolute; left: 0; top: 0; width: 1024px; }
+  .r { display: flex; align-items: center; height: 46px; padding: 0 18px; font-size: 32px; border-bottom: 1px solid #24282b; }
+  .r span { flex: 1; } .r b { min-width: 210px; text-align: right; }
+  .r.sel { background: #f2f2ee; color: #000; } .r.sel b { color: #000 !important; }
+  .r.edit { background: #ff8a14; } .r.edit b::before { content: "\25C4 "; } .r.edit b::after { content: " \25BA"; }
+  .many .r { height: 38px; font-size: 28px; }
+  .hint { position: absolute; left: 18px; bottom: 6px; font-size: 24px; color: #a9aeb2; }
+
+  #foot { position: absolute; left: 0; bottom: 0; width: 1024px; height: 106px; display: flex; border-top: 2px solid #3a3e42; }
+  #foot div { flex: 1; text-align: center; border-right: 2px solid #3a3e42; padding-top: 6px; }
+  #foot div:last-child { border-right: 0; flex: 1.5; }
+  #foot h3 { font-size: 23px; } #foot p { font-size: 50px; line-height: 58px; white-space: nowrap; }
+
+  #alarm, #toast { position: absolute; display: none; text-align: center; }
+  #alarm { left: 0; top: 36px; width: 1024px; height: 46px; font-size: 38px; line-height: 46px; background: #ffd21f; color: #000; }
+  #alarm.l3 { background: #ff2a12; color: #fff; } #alarm.l1 { background: #38a4ff; }
+  #alarm small { font-size: 24px; margin-left: 20px; }
+  #toast { left: 152px; top: 180px; width: 720px; height: 210px; background: #ff8a14; color: #000; border: 6px solid #000; padding-top: 14px; }
+  #toast h1 { font-size: 40px; } #toast p { font-size: 92px; line-height: 110px; white-space: nowrap; }
+  #ask { position: absolute; display: none; left: 92px; top: 96px; width: 840px; height: 384px; background: #000; border: 8px solid #ff2a12; text-align: center; }
+  #ask h1 { background: #ff2a12; color: #fff; font-size: 48px; line-height: 76px; white-space: nowrap; }
+  #ask h2 { font-size: 40px; line-height: 50px; margin-top: 22px; color: #fff; } #ask p { font-size: 28px; line-height: 40px; color: #a9aeb2; }
+  #ask .k { position: absolute; bottom: 20px; width: 384px; height: 118px; font-size: 42px; line-height: 50px; padding-top: 9px; color: #000; }
+  #ask .k small { display: block; font-size: 30px; line-height: 40px; }
+  #ask .y { left: 20px; background: #3ddc4a; } #ask .n { right: 20px; background: #f2f2ee; }
+  #edge { position: absolute; left: 0; top: 0; width: 1024px; height: 600px; border: 8px solid #ffd21f; display: none; }
+</style>
+</head>
+<body>
+<div id="all">
+  <div id="rev"><div id="revfill"></div><div id="revticks"></div></div>
+  <div id="head"><div id="title"></div><div id="dots"></div><div id="lamps"></div><div id="chips"></div><div id="mini"></div></div>
+  <div id="main"></div>
+  <div id="foot"></div>
+  <div id="edge"></div>
+  <div id="alarm"></div>
+  <div id="toast"></div>
+  <div id="ask"></div>
+</div>
+<script>
+'use strict';
+function $(id) { return document.getElementById(id); }
+var shown = {};
+function put(id, html) { if (shown[id] !== html) { shown[id] = html; $(id).innerHTML = html; } }   // the page is only touched when something changes
+function list(x) { return Array.isArray(x) ? x : []; }   // an empty Lua table may arrive as {}
+function num(v, n) { return typeof v === 'number' && isFinite(v) ? v.toFixed(n || 0) : '--'; }
+function cell(x, y, w, h, label, value, unit, cls, extra) {
+  return '<div class="c ' + (extra || '') + '" style="left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px"><h2>' + label + '</h2><p class="' + (cls || '') + '">' + value + (unit ? '<small>' + unit + '</small>' : '') + '</p></div>';
+}
+function box(x, y, w, h, html, extra) { return '<div class="c ' + (extra || '') + '" style="left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px">' + html + '</div>'; }
+function clamp(v, a, b) { return Math.min(Math.max(v, a), b); }
+function delta(d) { return typeof d.delta === 'number' ? (d.delta >= 0 ? '+' : '\u2212') + Math.abs(d.delta).toFixed(2) : '--.--'; }
+function deltaClass(d) { return typeof d.delta !== 'number' ? 'dim' : d.delta <= 0 ? 'good' : 'bad'; }
+function charge(d) {
+  var s = clamp(d.soc, 0, 1) * 100;
+  return '<h2>BATTERY</h2><p>' + num(s) + '<small>%</small></p><div class="bar"><i style="left:0;width:' + s.toFixed(1) + '%"></i></div>';
+}
+function rows(d, y) {
+  var h = '';
+  list(d.rows).forEach(function (r, i) {
+    var sel = i + 1 === d.row;
+    h += '<div class="r' + (sel ? ' sel' : '') + (sel && d.edit ? ' edit' : '') + '"><span>' + r[0] + '</span><b class="' + (r[2] === 1 ? 'good' : r[2] === 0 ? 'dim' : '') + '">' + r[1] + '</b></div>';
+  });
+  return '<div class="rows' + (list(d.rows).length > 8 ? ' many' : '') + '" style="top:' + (y || 0) + 'px">' + h + '</div>';
+}
+
+function gearRpm(d) { return '<p class="g2">' + d.gear + '</p><h2>RPM</h2><p class="rpm' + (d.rpm > d.max * 0.95 ? ' hot' : '') + '">' + d.rpm + '</p>'; }
+function pct(v) { return num(clamp(v || 0, 0, 1) * 100); }
+
+var PAGE = {
+  1: function (d) {
+    return cell(0, 0, 340, 137, 'LAST LAP', d.last) + cell(0, 137, 340, 137, 'BEST LAP', d.best) +
+      cell(0, 274, 340, 138, d.beacon ? 'DELTA TO BEST' : 'HOLD MARK TO SET LINE', delta(d), '', deltaClass(d)) +
+      box(340, 0, 344, 304, gearRpm(d), 'mid') + box(340, 304, 344, 108, '<p style="font-size:88px;line-height:90px">' + d.kmh + '<small>km/h</small></p>', 'mid') +
+      box(684, 0, 340, 137, charge(d)) + cell(684, 137, 340, 137, 'FUEL', num(d.fuel, 1), 'L', d.fuel < 6 ? 'bad' : '') +
+      cell(684, 274, 170, 138, 'PER LAP', num(d.fuelLap, 2)) + cell(854, 274, 170, 138, 'LAPS LEFT', num(d.fuelLaps, 1));
+  },
+  2: function (d) {
+    return cell(0, 0, 684, 190, d.beacon ? 'DELTA TO BEST' : 'HOLD MARK TO SET LINE', delta(d), '', deltaClass(d), 'big') + cell(0, 190, 684, 111, 'CURRENT LAP', d.time) +
+      cell(0, 301, 342, 111, 'LAST LAP', d.last) + cell(342, 301, 342, 111, 'BEST LAP', d.best) +
+      box(684, 0, 340, 278, gearRpm(d), 'mid') + box(684, 278, 340, 134, charge(d));
+  },
+  3: function (d) {
+    if (!d.fitted) return '<div class="hint" style="top:160px;left:0;width:1024px;text-align:center;font-size:48px">HYBRID SYSTEM NOT FITTED</div>';
+    var k = clamp(d.kw / 200, -1, 1) * 50;
+    return box(0, 0, 684, 137, charge(d) + '') +
+      box(0, 137, 684, 137, '<h2>MGU-K &nbsp; REGEN / DEPLOY</h2><p class="' + (d.kw < -2 ? 'good' : d.kw > 2 ? 'warn' : '') + '">' + num(d.kw) + '<small>kW</small></p><div class="bar"><i style="left:' + (k < 0 ? 50 + k : 50) + '%;width:' + Math.abs(k) + '%;background:' + (k < 0 ? '#3ddc4a' : '#ffd21f') + '"></i><u style="left:50%"></u></div>') +
+      cell(684, 0, 340, 137, 'HIGH VOLTAGE', d.hv ? 'ON' : 'OFF', '', d.hv ? 'good' : 'bad') + cell(684, 137, 340, 137, 'V10 POWER', num(d.v10), 'kW') +
+      cell(0, 274, 228, 138, 'DEPLOY', num(d.deploy * 100), '%') + cell(228, 274, 228, 138, 'RESERVE', num(d.floor * 100), '%') + cell(456, 274, 228, 138, 'ROAD CHARGE', d.charge > 0 ? num(d.charge) : 'OFF', d.charge > 0 ? 'kW' : '', d.charge > 0 ? 'good' : '') +
+      cell(684, 274, 170, 138, 'OUT / LAP', num(d.out, 2)) + cell(854, 274, 170, 138, 'IN / LAP', num(d.inn, 2));
+  },
+  4: function (d) {
+    var t = d.tyres || {};
+    function w(x, y, n) {
+      var q = t[n];
+      if (!q) return box(x, y, 512, 150, '<h2>' + n + '</h2>');
+      var c = q.disc < 250 ? 'cold' : q.disc > 900 ? 'bad' : 'good';
+      return box(x, y, 512, 150, '<h2>' + n + '</h2><p class="' + (q.flat ? 'bad' : '') + '">' + (q.flat ? 'FLAT' : num(q.bar, 2) + '<small>bar</small>') + '</p><div style="position:absolute;right:20px;top:8px;text-align:right"><h2>BRAKE DISC</h2><p class="' + c + '">' + q.disc + '<small>\u00B0C</small></p></div>');
+    }
+    function b(x, label, v, col) { return box(x, 300, 256, 112, '<h2>' + label + ' &nbsp; ' + num(v * 100) + ' %</h2><div class="bar"><i style="left:0;width:' + clamp(v, 0, 1) * 100 + '%;background:' + col + '"></i></div>'); }
+    return w(0, 0, 'FL') + w(512, 0, 'FR') + w(0, 150, 'RL') + w(512, 150, 'RR') + b(0, 'PEDAL', d.brake, '#ff3b1f') + b(256, 'FRONT BIAS', d.share, '#e9e9e4') + b(512, 'DISCS F', d.fric, '#ff8a14') + b(768, 'REGEN F', d.regen, '#3ddc4a');
+  },
+  5: function (d) {
+    return cell(0, 0, 342, 137, 'OIL TEMP', num(d.oilT), '\u00B0C', d.oilT < 60 ? 'cold' : d.oilT > 135 ? 'bad' : '') + cell(342, 0, 342, 137, 'WATER TEMP', num(d.waterT), '\u00B0C', d.waterT < 50 ? 'cold' : d.waterT > 115 ? 'bad' : '') + cell(684, 0, 340, 137, 'POWER LIMIT', num(d.cap), 'kW') +
+      cell(0, 137, 342, 137, 'OIL PRESSURE', num(d.oilP, 1), 'bar') + cell(342, 137, 342, 137, 'FUEL PRESSURE', num(d.fuelP, 1), 'bar') + cell(684, 137, 340, 137, 'ENGINE MAP', d.mapName, '', d.mapName.length > 7 ? 'fit' : '') +
+      rows(d, 278) + '<div class="hint">' + prep(d) + '</div>';
+  },
+  6: function (d) { return rows(d) + '<div class="hint">' + (d.edit ? 'NAV: CHANGE &nbsp; OK: DONE' : 'NAV UP / DOWN: SELECT &nbsp; OK: EDIT') + '</div>'; },
+  7: function (d) {
+    var over = d.limit > 0 && d.kmh > d.limit + 1;
+    return cell(0, 0, 342, 137, 'SPEED', d.kmh, 'km/h', over ? 'bad' : d.limit > 0 ? 'good' : '') + cell(342, 0, 342, 137, 'JACK PRESSURE', num(d.jackBar), 'bar') + cell(684, 0, 340, 137, 'FUEL', num(d.fuel, 1), 'L') +
+      rows(d, 137) + '<div class="hint">' + (d.edit ? 'NAV: CHANGE &nbsp; OK: DONE' : 'NAV UP / DOWN: SELECT &nbsp; OK: SWITCH OR EDIT') + '</div>';
+  },
+  8: function (d) {
+    return rows(d) + cell(0, 276, 256, 104, '12 V BATTERY', num(d.volts, 1), 'V', d.lv < 0.25 ? 'bad' : '') + cell(256, 276, 256, 104, '12 V CHARGE', pct(d.lv), '%', d.lv < 0.25 ? 'bad' : '') +
+      cell(512, 276, 256, 104, '12 V SOURCE', d.charger ? 'CHARGER' : d.dcdc ? 'DC / DC' : 'NONE', '', 'fit ' + (d.charger || d.dcdc ? 'good' : 'warn')) + cell(768, 276, 256, 104, 'HYBRID BATTERY', pct(d.soc), '%') +
+      '<div class="hint" style="bottom:2px">NAV UP / DOWN: SELECT &nbsp; OK: SWITCH</div>';
+  },
+  9: function (d) {
+    var h = '', l = list(d.list);
+    list(d.systems).forEach(function (s, i) {
+      h += '<div class="sys" style="left:' + (i % 3) * 341 + 'px;top:' + Math.floor(i / 3) * 50 + 'px"><span>' + s[0] + '</span><span class="' + (s[1] > 2 ? 'bad' : s[1] > 0 ? 'warn' : 'good') + '">' + (s[1] > 0 ? 'FAULT' : 'OK') + '</span></div>';
+    });
+    h += '<div style="position:absolute;left:0;top:150px;width:1024px">';
+    if (!l.length) h += '<div class="fl good" style="text-align:center;margin-top:60px;border:0">NO FAULT</div>';
+    l.slice(0, 5).forEach(function (a) { h += '<div class="fl ' + (a[1] > 2 ? 'bad' : a[1] > 1 ? 'warn' : 'cold') + '">' + a[0] + '</div>'; });
+    return h + '</div><div class="hint">' + (l.length > 5 ? '+ ' + (l.length - 5) + ' MORE &nbsp; ' : '') + 'PITOT AIR SPEED ' + (d.airOk ? d.air + ' km/h' : 'NO SIGNAL') + '</div>';
+  }
+};
+
+function prep(d) {
+  if (d.prep === 'garage') return d.ready ? 'CAR READY &nbsp; OK: DROP THE CAR' : 'WARMING UP &nbsp; OIL ' + num(d.oilT) + ' / 85 &nbsp; HYBRID ' + pct(d.soc) + ' / 90 % &nbsp; 12 V ' + pct(d.lv) + ' %';
+  if (d.prep === 'formation') return 'DISCS F ' + num(d.discF) + ' &nbsp; R ' + num(d.discR) + ' / ' + num(d.discTarget) + ' \u00B0C &nbsp; HYBRID ' + pct(d.soc) + ' / 90 %';
+  return d.cold ? 'ENGINE COLD: STAY BELOW 6000 RPM' : 'NAV UP / DOWN: SELECT &nbsp; OK: START OR STOP';
+}
+
+function f(label, value, cls) { return '<div><h3 style="color:' + cls + '">' + label + '</h3><p>' + value + '</p></div>'; }
+
+var beat = 0;
+function update(d) {
+  try {
+    // tells the car that this page is alive, every 45 updates (about 3 s)
+    if (++beat % 45 === 1 && d.id && window.beamng && beamng.sendEngineLua) beamng.sendEngineLua("local v = be:getObjectByID(" + d.id + ") if v then v:queueLuaCommand(\"local c = controller.getController('rw1_wheel') if c and c.screenAlive then c.screenAlive() end\") end");
+    var full = clamp((d.rpm - 3000) / (d.max - 3000), 0, 1);
+    $('revfill').style.width = (full * 1024).toFixed(0) + 'px';
+    $('revfill').className = d.rpm > d.max * 0.95 ? 'hot' : '';
+    if (!shown.max) {
+      shown.max = 1; var tk = '';
+      for (var k = 4; k * 1000 < d.max; k++) tk += '<span style="left:' + ((k * 1000 - 3000) / (d.max - 3000) * 1024).toFixed(0) + 'px">' + k + '</span>';
+      $('revticks').innerHTML = tk;
+    }
+    put('title', d.name);
+    var dots = '';
+    for (var i = 1; i <= d.pages; i++) dots += '<i' + (i === d.page ? ' class="on"' : '') + '></i>';
+    put('dots', dots);
+    var m = d.lamps || {};
+    put('lamps', '<span class="' + (m.l ? 't' : '') + '">\u25C4</span><span class="' + (m.beam > 1 ? 'hi' : m.beam > 0 ? 'lo' : '') + '">' + (m.beam > 1 ? 'HIGH' : 'LOW') + '</span><span class="' + (m.rain ? 'ra' : '') + '">RAIN</span><span class="' + (m.r ? 't' : '') + '">\u25BA</span>');
+    var chips = '';
+    if (d.pit) chips += '<span class="chip">PIT ' + d.limit + '</span>';
+    if (d.fcy) chips += '<span class="chip">FCY ' + (d.pit ? '' : d.limit) + '</span>';
+    if (d.boxcall) chips += '<span class="chip red">BOX</span>';
+    if (d.garage) chips += '<span class="chip red">WARM-UP</span>';
+    if (d.form) chips += '<span class="chip blue">FORMATION</span>';
+    if (d.faults > 0 && d.page !== 9) chips += '<span class="chip red">' + d.faults + (d.faults > 1 ? ' FAULTS' : ' FAULT') + '</span>';
+    if (d.radio) chips += '<span class="chip blue">RADIO</span>';
+    if (d.drink) chips += '<span class="chip blue">DRINK</span>';
+    put('chips', chips);
+    put('mini', d.page > 2 ? '<b>' + d.gear + '</b>' + d.kmh + ' <small>km/h</small> &nbsp;' + d.rpm + ' <small>rpm</small>' : '');
+    put('main', PAGE[d.page](d));
+    put('foot', f('BIAS', num(d.bias, 1), '#ff8a14') + f('ARTIGLIO', d.art, '#ff8a14') + f('TC', d.tc, '#38a4ff') + f('CUT', d.cut, '#38a4ff') + f('MAP', d.map, '#3ddc4a') + f('PEDAL', d.ped, '#3ddc4a') + f('STRAT', d.strat + '<span style="font-size:26px"> ' + d.sname + '</span>', '#ffd21f'));
+    $('edge').style.display = d.pit || d.fcy ? 'block' : 'none';
+    if (d.alarm) { put('alarm', d.alarm[0] + '<small>OK TO CLEAR</small>'); $('alarm').className = 'l' + d.alarm[1]; }
+    $('alarm').style.display = d.alarm && !d.ask ? 'block' : 'none';
+    if (d.toast) put('toast', '<h1>' + d.toast[0] + '</h1><p style="font-size:' + (d.toast[1].length > 13 ? 64 : 92) + 'px">' + d.toast[1] + '</p>');
+    $('toast').style.display = d.toast ? 'block' : 'none';
+    if (d.ask) put('ask', '<h1>' + d.ask[0] + '</h1><h2>SWITCH TO ELECTRIC MODE?</h2><p>V10 off, return to the pits. Battery ' + d.ask[1] + ' %</p><div class="k y">OK<small>ELECTRIC MODE</small></div><div class="k n">SCR<small>DISMISS</small></div>');
+    $('ask').style.display = d.ask ? 'block' : 'none';
+    $('all').style.opacity = 0.2 + 0.2 * clamp(d.bright, 1, 5) * 0.8;
+  } catch (e) {
+    if (window.beamng && beamng.sendEngineLua) beamng.sendEngineLua("log('E','rw1_wheel_screen','" + String(e).replace(/['\\\n]/g, ' ') + "')");
+    else throw e;
+  }
+}
+</script>
+</body>
+</html>
