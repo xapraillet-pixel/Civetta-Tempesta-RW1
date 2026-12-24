@@ -1,0 +1,11 @@
+{
+  "fileversion": 2,
+  "actions": {
+    "rw1_airjack_toggle": {
+      "order": 4.0,
+      "onDown": "local a = controller.getController('rw1_airJacks') if a then a.toggle() end",
+      "title": "Air Jacks: connect / disconnect",
+      "desc": "Raises the car on its four jacks, or lowers it. Pit limiter must be on, car stopped"
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "Name": "RW1 Hypercar LMH",
+  "Brand": "Raceware",
+  "Type": "Car",
+  "Body Style": "Prototype",
+  "Country": "Belgium",
+  "Years": {
+    "min": 2027,
+    "max": 2027
+  },
+  "Author": "Raceware by Digiturn",
+  "default_pc": "rw1_race",
+  "Description": "Original Raceware LMH hypercar. Naturally aspirated 5.0 V10 as a stressed member, 7-speed sequential gearbox, 200 kW front MGU-K hybrid system.",
+  "Derby Class": "Sports Car",
+  "paints": {
+    "Rosso Civetta": {
+      "baseColor": [
+        0.45,
+        0.012,
+        0.015,
+        1.2
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.05
+    },
+    "Raceware Black": {
+      "baseColor": [
+        0.012,
+        0.012,
+        0.013,
+        1.2
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.05
+    },
+    "Belgian Yellow": {
+      "baseColor": [
+        0.8,
+        0.5,
+        0.02,
+        1.2
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.05
+    },
+    "Pit Lane White": {
+      "baseColor": [
+        0.8,
+        0.8,
+        0.78,
+        1.2
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.05
+    },
+    "Endurance Blue": {
+      "baseColor": [
+        0.02,
+        0.08,
+        0.35,
+        1.2
+      ],
+      "metallic": 0.5,
+      "roughness": 0.5,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.05
+    },
+    "Titanium": {
+      "baseColor": [
+        0.35,
+        0.35,
+        0.36,
+        1.2
+      ],
+      "metallic": 0.8,
+      "roughness": 0.5,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.05
+    },
+    "Forest Green": {
+      "baseColor": [
+        0.01,
+        0.1,
+        0.04,
+        1.2
+      ],
+      "metallic": 0.3,
+      "roughness": 0.5,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.05
+    }
+  },
+  "defaultPaintName1": "Rosso Civetta",
+  "defaultPaintName2": "Rosso Civetta",
+  "defaultPaintName3": "Raceware Black"
+}

@@ -1,0 +1,36 @@
+{
+//RW1 v38 - ACCESSOIRES EXTERIEURS (numeros, panneaux de position, antennes, levage, remorquage, feux de securite, ecran de recul, autocollants).
+//Generee par Outils/accessoires_jeu.py, NE PAS EDITER A LA MAIN. Visuel seulement : ni poids, ni casse.
+"rw1_accessories": {
+    "information":{"authors":"Raceware","name":"RW1 Race Equipment (number 9, panels, antennas, decals)","value":12500,},
+    "slotType" : "rw1_accessories",
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["rw1_acc_mast", ["rw1_cell"]],
+        ["rw1_acc_antennas", ["rw1_cell"]],
+        ["rw1_acc_lifting", ["rw1_cell"]],
+        ["rw1_acc_stickers", ["rw1_cell"]],
+        ["rw1_acc_stickers_R", ["rw1_rfloor"]],
+        ["rw1_acc_safety", ["rw1_cell"]],
+        //carbone_nu ["rw1_acc_owls", ["rw1_cell"]],
+        ["rw1_acc_hv_battery", ["rw1_cell"]],
+        ["rw1_acc_hv_inverter", ["rw1_cell"]],
+        ["rw1_acc_rearscreen", ["rw1_cell"]],
+        ["rw1_acc_rearview_glass", ["rw1_cell"]],
+        ["rw1_acc_flags", ["rw1_cell"]],
+        ["rw1_acc_towring", ["rw1_crashbox_F"]],
+        ["rw1_acc_towring_R", ["rw1_crashbox_R"]],
+        ["rw1_acc_boxes", ["rw1_cell"]],
+        ["rw1_acc_boxes_R", ["rw1_rfloor"]],
+    ],
+    "mirrors": [
+        ["mesh", "idRef:", "id1:", "id2:"],
+        ["rw1_acc_rearview_glass","bhR","bhL","dhR",{"refBaseTranslation": {"x": 0.1848, "y": 0.0206, "z": -0.0771}, "baseRotationGlobal": {"x": 3.7, "y": 0, "z": 17.1}}],
+    ],
+    //allumes contact mis : rw1_fl_drl vient de rw1_front.lua ; numeros eclaires avec les phares. Etats (drapeau, place, voyants) : etapes 8 et 10.
+    "glowMap": {
+        "rw1_acc_number": {"simpleFunction":{"lowhighbeam":1}, "off":"rw1_acc_number", "on":"rw1_acc_number_on"},
+        "rw1_acc_position": {"simpleFunction":{"rw1_fl_drl":1}, "off":"rw1_acc_position", "on":"rw1_acc_position_on"},
+    },
+},
+}

@@ -1,0 +1,56 @@
+{
+//RW1 v40 - reste de l'habitacle (ecrit par Outils/cabine_model.py, ne pas modifier a la main) : pedales, repose-pied, mousses, boisson, voyants hybrides, ventilation. Visuel, sans noeuds : poids a l'etape masse.
+//Pieces mobiles : rw1_wheel.lua. Fonctions : lua/controller/rw1_cabin.lua
+"rw1_cabin": {
+    "information":{"authors":"Raceware","name":"RW1 Pedals, Padding & Ventilation","value":3200,},
+    "slotType" : "rw1_cabin",
+    "controller": [
+        ["fileName"],
+        ["rw1_cabin", {"name":"rw1_cabin"}],
+    ],
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["rw1_cab_fixed", ["rw1_cell"]],
+    ],
+    "props": [
+        ["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
+        ["rw1_one", "rw1_cab_pedal_brake", "bsL","bsR","csL", {"x":0,"y":0,"z":0}, {"x":0,"y":1,"z":0}, {"x":0,"y":0,"z":0}, -1000, 1000, 0, 1, {"baseTranslationGlobal":{"x":0.1650,"y":0.3220,"z":0.4780}, "baseRotationGlobal":{"x":0,"y":0,"z":0}}],
+        ["rw1_one", "rw1_cab_pedal_throttle", "bsL","bsR","csL", {"x":0,"y":0,"z":0}, {"x":0,"y":1,"z":0}, {"x":0,"y":0,"z":0}, -1000, 1000, 0, 1, {"baseTranslationGlobal":{"x":0.0920,"y":0.3850,"z":0.0960}, "baseRotationGlobal":{"x":0,"y":0,"z":0}}],
+        ["rw1_one", "rw1_cab_vent_L", "bsL","bsR","csL", {"x":0,"y":0,"z":0}, {"x":0,"y":1,"z":0}, {"x":0,"y":0,"z":0}, -1000, 1000, 0, 1, {"baseTranslationGlobal":{"x":0.3450,"y":0.7680,"z":0.5660}, "baseRotationGlobal":{"x":0,"y":0,"z":0}}],
+        ["rw1_one", "rw1_cab_flap_L", "bsL","bsR","csL", {"x":0,"y":0,"z":0}, {"x":0,"y":1,"z":0}, {"x":0,"y":0,"z":0}, -1000, 1000, 0, 1, {"baseTranslationGlobal":{"x":0.3450,"y":0.7680,"z":0.5660}, "baseRotationGlobal":{"x":0,"y":0,"z":0}}],
+        ["rw1_one", "rw1_cab_vent_R", "bsL","bsR","csL", {"x":0,"y":0,"z":0}, {"x":0,"y":1,"z":0}, {"x":0,"y":0,"z":0}, -1000, 1000, 0, 1, {"baseTranslationGlobal":{"x":0.0000,"y":0.7680,"z":0.5660}, "baseRotationGlobal":{"x":0,"y":0,"z":0}}],
+        ["rw1_one", "rw1_cab_flap_R", "bsL","bsR","csL", {"x":0,"y":0,"z":0}, {"x":0,"y":1,"z":0}, {"x":0,"y":0,"z":0}, -1000, 1000, 0, 1, {"baseTranslationGlobal":{"x":0.0000,"y":0.7680,"z":0.5660}, "baseRotationGlobal":{"x":0,"y":0,"z":0}}],
+    ],
+    "rw1_cabin": {"parts":[
+        {"mesh": "rw1_cab_pedal_brake", "pivot": [0, 0, 0], "kind": "ext", "id": "pedal_brake", "elec": "rw1_p_brake", "axis": [1, 0, 0], "notch": -5, "travel": 0, "speed": 60, "fixed": true},
+        {"mesh": "rw1_cab_pedal_throttle", "pivot": [0, 0, 0], "kind": "ext", "id": "pedal_throttle", "elec": "rw1_p_throttle", "axis": [1, 0, 0], "notch": 13, "travel": 0, "speed": 60, "fixed": true},
+        {"mesh": "rw1_cab_vent_L", "pivot": [0, 0, 0], "kind": "ext", "id": "vent_L", "elec": "rw1_v_aimL", "axis": [1, 0, 0], "notch": 14, "travel": 0, "speed": 12.0, "fixed": true},
+        {"mesh": "rw1_cab_flap_L", "pivot": [0, 0, 0], "kind": "ext", "id": "flap_L", "elec": "rw1_v_flapL", "axis": [1, 0, 0], "notch": 1, "travel": 0, "speed": 9, "fixed": true},
+        {"mesh": "rw1_cab_vent_R", "pivot": [0, 0, 0], "kind": "ext", "id": "vent_R", "elec": "rw1_v_aimR", "axis": [1, 0, 0], "notch": 14, "travel": 0, "speed": 12.0, "fixed": true},
+        {"mesh": "rw1_cab_flap_R", "pivot": [0, 0, 0], "kind": "ext", "id": "flap_R", "elec": "rw1_v_flapR", "axis": [1, 0, 0], "notch": 1, "travel": 0, "speed": 9, "fixed": true}
+    ]},
+    "glowMap": {
+        "rw1_cab_led_green":{"simpleFunction": "rw1_hvlamp_green", "off": "rw1_cab_led_green", "on": "rw1_cab_led_green_on"},
+        "rw1_cab_led_red":{"simpleFunction": "rw1_hvlamp_red", "off": "rw1_cab_led_red", "on": "rw1_cab_led_red_on"},
+    },
+    "triggers2": [
+        ["id", "idRef:", "idX:", "idY:", "type", "size", "baseRotation", "rotation", "translation", "baseTranslation"],
+        ["rw1_v_L", "bsL", "bsR", "csL", "sphere", 0.026, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"baseTranslationGlobal":{"x":0.3450,"y":0.7800,"z":0.5660}, "color":[1, 0.6, 0.1, 1]}],
+        ["rw1_v_R", "bsL", "bsR", "csL", "sphere", 0.026, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"x":0,"y":0,"z":0}, {"baseTranslationGlobal":{"x":0.0000,"y":0.7800,"z":0.5660}, "color":[1, 0.6, 0.1, 1]}],
+    ],
+    "triggerEventLinks2": [
+        ["triggerId:triggers2", "triggerInput", "inputAction"],
+        ["rw1_v_L", "action0", "rw1_v_flowL"],
+        ["rw1_v_L", "action1", "rw1_v_aimL"],
+        ["rw1_v_R", "action0", "rw1_v_flowR"],
+        ["rw1_v_R", "action1", "rw1_v_aimR"],
+    ],
+    "actionsEnabled": [
+        ["id"],
+        ["rw1_v_flowL"],
+        ["rw1_v_aimL"],
+        ["rw1_v_flowR"],
+        ["rw1_v_aimR"],
+    ],
+},
+}

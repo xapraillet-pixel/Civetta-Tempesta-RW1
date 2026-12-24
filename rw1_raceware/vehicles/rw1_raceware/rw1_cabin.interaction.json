@@ -1,0 +1,29 @@
+{
+  "fileversion": 2,
+  "actions": {
+    "rw1_v_flowL": {
+      "order": 7.0,
+      "onDown": "local c = controller.getController('rw1_cabin') if c then c.flow('L') end",
+      "title": "Cabin: left air vent open / close",
+      "desc": "Driver air vent: open, half open, closed"
+    },
+    "rw1_v_aimL": {
+      "order": 7.01,
+      "onDown": "local c = controller.getController('rw1_cabin') if c then c.aim('L') end",
+      "title": "Cabin: left air vent direction",
+      "desc": "Driver air vent: up, straight, down"
+    },
+    "rw1_v_flowR": {
+      "order": 7.02,
+      "onDown": "local c = controller.getController('rw1_cabin') if c then c.flow('R') end",
+      "title": "Cabin: right air vent open / close",
+      "desc": "Driver air vent: open, half open, closed"
+    },
+    "rw1_v_aimR": {
+      "order": 7.03,
+      "onDown": "local c = controller.getController('rw1_cabin') if c then c.aim('R') end",
+      "title": "Cabin: right air vent direction",
+      "desc": "Driver air vent: up, straight, down"
+    }
+  }
+}

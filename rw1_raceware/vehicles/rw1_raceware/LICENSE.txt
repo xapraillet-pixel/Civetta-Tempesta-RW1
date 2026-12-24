@@ -1,0 +1,18 @@
+RW1 Hypercar LMH - a BeamNG.drive mod by Raceware
+Copyright (c) 2026 Raceware
+
+This mod is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Full legal text: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+In short (the legal text prevails):
+- You may share and modify this mod.
+- Credit Raceware and say what you changed.
+- No commercial use: do not sell this mod or any modified version of it.
+- If you share a modified version, use this same licence.
+
+NOT COVERED BY THIS LICENCE
+Some content comes from BeamNG.drive (Civetta Scintilla) and remains the property of BeamNG GmbH:
+- engine block, cylinder heads and part of the intake (3D models and textures);
+- parts of the engine and gearbox JBeam.
+Names and trademarks belong to their respective owners.

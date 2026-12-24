@@ -1,0 +1,21 @@
+{
+//RW1 v6i - carrosserie CROQUIS (sans physique) : nez de proto, splitter, ailes AV a ouies, pontons a filets or, bulle fermee LMH,
+//aileron requin, ailes AR, aileron sur cols de cygne, feux AR et recul sur les derives (notes de design), fond plat + diffuseur.
+//Visuel uniquement en attendant la vraie carrosserie et ses surfaces aero. Generee par Outils/body_art.py.
+"rw1_body_sketch": {
+    "information":{"authors":"Raceware","name":"RW1 Body (sketch)","value":25000,},
+    "slotType" : "rw1_body",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["rw1_sk_body_front", ["rw1_cell"]],
+         ["rw1_sk_body_front_carbon", ["rw1_cell"]],
+         ["rw1_sk_body_glass", ["rw1_cell"]],
+         ["rw1_sk_body_gold", ["rw1_cell"]],
+         ["rw1_sk_body_rear", ["rw1_gearbox","rw1_differential_R","rw1_engine"]],
+         ["rw1_sk_body_rear_carbon", ["rw1_gearbox","rw1_differential_R","rw1_engine"]],
+         ["rw1_sk_body_gold_rear", ["rw1_gearbox","rw1_differential_R","rw1_engine"]],
+         ["rw1_sk_body_lights", ["rw1_gearbox","rw1_differential_R"]],
+         ["rw1_sk_body_reverse", ["rw1_gearbox","rw1_differential_R"]],
+    ],
+},
+}
