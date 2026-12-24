@@ -1,0 +1,164 @@
+{
+  "rw1_gbl_hose": {
+    "name": "rw1_gbl_hose",
+    "mapTo": "rw1_gbl_hose",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallicFactor": 0.9,
+        "roughnessFactor": 1,
+        "baseColorMap": "/vehicles/rw1_raceware/rw1_gb_hose_b.color.png",
+        "normalMap": "/vehicles/rw1_raceware/rw1_gb_hose_nm.normal.png",
+        "roughnessMap": "/vehicles/rw1_raceware/rw1_gb_hose_r.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_gbl_loom": {
+    "name": "rw1_gbl_loom",
+    "mapTo": "rw1_gbl_loom",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 1,
+        "baseColorMap": "/vehicles/rw1_raceware/rw1_gb_loom_b.color.png",
+        "normalMap": "/vehicles/rw1_raceware/rw1_gb_loom_nm.normal.png",
+        "roughnessMap": "/vehicles/rw1_raceware/rw1_gb_loom_r.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_gbl_fit": {
+    "name": "rw1_gbl_fit",
+    "mapTo": "rw1_gbl_fit",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallicFactor": 0.9,
+        "roughnessFactor": 1,
+        "baseColorMap": "/vehicles/rw1_raceware/rw1_gb_fitting_b.color.png",
+        "normalMap": "/vehicles/rw1_raceware/rw1_gb_fitting_nm.normal.png",
+        "roughnessMap": "/vehicles/rw1_raceware/rw1_gb_fitting_r.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_gbl_fit_r": {
+    "name": "rw1_gbl_fit_r",
+    "mapTo": "rw1_gbl_fit_r",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallicFactor": 0.9,
+        "roughnessFactor": 1,
+        "baseColorMap": "/vehicles/rw1_raceware/rw1_gb_fitting_r_b.color.png",
+        "normalMap": "/vehicles/rw1_raceware/rw1_gb_fitting_r_nm.normal.png",
+        "roughnessMap": "/vehicles/rw1_raceware/rw1_gb_fitting_r_r.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_gbl_alu": {
+    "name": "rw1_gbl_alu",
+    "mapTo": "rw1_gbl_alu",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallicFactor": 1.0,
+        "roughnessFactor": 1,
+        "baseColorMap": "/vehicles/rw1_raceware/rw1_gb_machined_b.color.png",
+        "normalMap": "/vehicles/rw1_raceware/rw1_gb_machined_nm.normal.png",
+        "roughnessMap": "/vehicles/rw1_raceware/rw1_gb_machined_r.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_gbl_core": {
+    "name": "rw1_gbl_core",
+    "mapTo": "rw1_gbl_core",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallicFactor": 0.3,
+        "roughnessFactor": 1,
+        "baseColorMap": "/vehicles/rw1_raceware/rw1_core_b.color.png",
+        "normalMap": "/vehicles/rw1_raceware/rw1_core_nm.normal.png",
+        "roughnessMap": "/vehicles/rw1_raceware/rw1_core_r.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  }
+}

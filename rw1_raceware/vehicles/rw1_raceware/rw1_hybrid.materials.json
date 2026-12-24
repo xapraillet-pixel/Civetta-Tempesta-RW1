@@ -1,0 +1,107 @@
+{
+  "rw1_hyb_orange": {
+    "name": "rw1_hyb_orange",
+    "mapTo": "rw1_hyb_orange",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 1.0,
+        "baseColorMap": "/vehicles/rw1_raceware/rw1_hyb_orange_b.color.png",
+        "normalMap": "/vehicles/rw1_raceware/rw1_hyb_orange_nm.normal.png",
+        "roughnessMap": "/vehicles/rw1_raceware/rw1_hyb_orange_r.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_hyb_case": {
+    "name": "rw1_hyb_case",
+    "mapTo": "rw1_hyb_case",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallicFactor": 0.6,
+        "roughnessFactor": 1.0,
+        "baseColorMap": "/vehicles/rw1_raceware/rw1_hyb_case_b.color.png",
+        "normalMap": "/vehicles/rw1_raceware/rw1_hyb_case_nm.normal.png",
+        "roughnessMap": "/vehicles/rw1_raceware/rw1_hyb_case_r.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_hyb_core": {
+    "name": "rw1_hyb_core",
+    "mapTo": "rw1_hyb_core",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.1,
+          0.1,
+          0.11,
+          1
+        ],
+        "metallicFactor": 0.7,
+        "roughnessFactor": 0.6
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  },
+  "rw1_hyb_hose": {
+    "name": "rw1_hyb_hose",
+    "mapTo": "rw1_hyb_hose",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.42,
+          0.42,
+          0.44,
+          1
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 1.0,
+        "baseColorMap": "/vehicles/rw1_raceware/rw1_eng_silicone_b.color.png",
+        "normalMap": "/vehicles/rw1_raceware/rw1_eng_silicone_nm.normal.png",
+        "roughnessMap": "/vehicles/rw1_raceware/rw1_eng_silicone_r.data.png"
+      },
+      {},
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle"
+  }
+}

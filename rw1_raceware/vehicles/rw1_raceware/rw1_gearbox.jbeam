@@ -1,0 +1,172 @@
+{
+//RW1 - boite sequentielle 7 rapports + differentiel, base transaxle Race Scintilla
+//Repere : X+ gauche, Y+ arriere, Z+ haut, en metres. Origine au sol sous l'axe des roues avant.
+//Position : bellhousing boulonne a l'arriere du V10 (e-nodes Y=2.338), differentiel sur l'axe AR (Y=3.15, v11)
+"rw1_gearbox_7seq": {
+    "information":{
+        "authors":"Raceware, BeamNG",
+        "name":"RW1 7-Speed Sequential Transaxle",
+        "value":22000,
+    },
+    "slotType" : "rw1_gearbox",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         //v10 : vrai modele 3D avec UV (Outils/gearbox_model.py, source Blender : 3D/rw1_gearbox.blend)
+         ["rw1_gearbox", ["rw1_gearbox", "rw1_differential_R"]],
+         //v14b : lignes de la boite cote voiture (Outils/gearbox_lines.py) : huile -> radiateur d'huile de boite (ponton droit),
+         //faisceaux -> faisceau principal du moteur. Chaque bout suit sa piece.
+         ["rw1_gb_lines", ["rw1_gearbox"]],
+         ["rw1_fix_gbcooler", ["rw1_gearbox"]], ["rw1_gbcooler_mesh", ["rw1_gearbox"]], ["rw1_gbcooler_hoses", ["rw1_gearbox"]],
+         //v18 : lignes hydrauliques et faisceaux de la boite (Outils/cables_boite.py)
+         ["rw1_gb_cables", ["rw1_gearbox", "rw1_differential_R"]],
+         //v17b : autocollants (Outils/etiquettes.py)
+         ["rw1_label_gearbox", ["rw1_gearbox", "rw1_differential_R"]],
+    ],
+    "slots2": [
+        ["name", "allowTypes", "denyTypes", "default", "description"],
+        ["rw1_differential_R", ["rw1_differential_R"], [], "rw1_differential_R_race", "Rear Differential"],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$gear_R", "range", ":1", "Transaxle", 2.99, 0.5, 5, "Reverse Gear Ratio", "Torque multiplication ratio", {"stepDis":0.01}],
+        ["$gear_1", "range", ":1", "Transaxle", 2.99, 0.5, 5, "1st Gear Ratio", "Torque multiplication ratio", {"stepDis":0.01}],
+        ["$gear_2", "range", ":1", "Transaxle", 2.46, 0.5, 5, "2nd Gear Ratio", "Torque multiplication ratio", {"stepDis":0.01}],
+        ["$gear_3", "range", ":1", "Transaxle", 2.05, 0.5, 5, "3rd Gear Ratio", "Torque multiplication ratio", {"stepDis":0.01}],
+        ["$gear_4", "range", ":1", "Transaxle", 1.72, 0.5, 5, "4th Gear Ratio", "Torque multiplication ratio", {"stepDis":0.01}],
+        ["$gear_5", "range", ":1", "Transaxle", 1.45, 0.5, 5, "5th Gear Ratio", "Torque multiplication ratio", {"stepDis":0.01}],
+        ["$gear_6", "range", ":1", "Transaxle", 1.22, 0.5, 5, "6th Gear Ratio", "Torque multiplication ratio", {"stepDis":0.01}],
+        ["$gear_7", "range", ":1", "Transaxle", 0.99, 0.5, 5, "7th Gear Ratio", "Torque multiplication ratio", {"stepDis":0.01}],
+    ],
+    "powertrain": [
+        ["type", "name", "inputName", "inputIndex"],
+        ["frictionClutch", "clutch", "mainEngine", 1],
+        ["sequentialGearbox", "gearbox", "clutch", 1],
+    ],
+    "gearbox": {
+        "deformGroups":["gearbox"],      //carter plie : la boite frotte puis lache (comme la Scintilla)
+        "uiName":"Gearbox",
+        "gearRatios":["$=-$gear_R", 0, "$gear_1", "$gear_2", "$gear_3", "$gear_4", "$gear_5", "$gear_6", "$gear_7"],
+        "friction": 1.48,
+        "dynamicFriction": 0.0014,
+        "torqueLossCoef": 0.012,
+        "gearboxNode:":["tra1r"],
+        "gearWhineCoefsInput":  [0.66, 0.00, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33],
+        "gearWhineCoefsOutput": [0.00, 0.00, 0.66, 0.66, 0.66, 0.66, 0.66, 0.66, 0.66, 0.66],
+        "gearWhineInputEvent": "event:>Vehicle>Transmission>straight_01>twine_in_race_sq",
+        "gearWhineOutputEvent": "event:>Vehicle>Transmission>straight_01>twine_out_race_sq",
+        "forwardInputPitchCoef":0.85, "forwardOutputPitchCoef":0.85, "reverseInputPitchCoef":0.7, "reverseOutputPitchCoef":0.7,
+    },
+    "clutch": {
+        "clutchFreePlay":0.5,
+        "lockSpringCoef":0.3,
+    },
+    //v11e : clac de la boite a crabots (son fort a la boite, petit clic pres du pilote, la voiture tressaute quand on engage a l'arret)
+    //lua/controller/rw1_shiftClunk.lua. Sons : art/sound/rw1 (Outils/clac_synth.py) ; remplacer engageEvent par un enregistrement si besoin
+    "controller": [
+        ["fileName"],
+        ["rw1_shiftClunk", {"name":"rw1_shiftClunk"}],
+    ],
+    "rw1_shiftClunk": {
+        "gearboxName":"gearbox", "nodeLeft":"tra1l", "nodeRight":"tra1r", "rollArm":0.26, "clickNode":"drv2l",
+        "idleRPM":1270, "stillSpeed":1.0,
+        //Sons RW1 de synthese, commande hydraulique (Outils/boite_hydro_synth.py). Trop ou pas assez fort : changer les 3 Volume (= force a pleine charge et haut regime).
+        "engageEvent":"file:>art>sound>rw1>rw1_boite_engage.wav", "engageVolume":3,
+        "shiftEvent":"file:>art>sound>rw1>rw1_boite_passage.wav", "shiftVolume":3, "clunkPitch":1.0,
+        "clickEvent":"file:>art>sound>rw1>rw1_boite_habitacle.wav", "clickVolume":2, "clickPitch":1.0,
+        "pushForce":3000, "rollTorque":700, "pulseTime":0.05, "debug":true,
+    },
+    "vehicleController": {
+        "ignitionCutTime":0.04,
+        "automaticModes":"PRNDM",
+        "calculateOptimalLoadShiftPoints": true,
+        "shiftDownRPMOffsetCoef":1.27,
+        "lowShiftDownRPM":[0,0,0,2300,2600,2600,2600,2600,2600,2600],
+        "lowShiftUpRPM":[0,0,4200,4200,4050,3950,3850,3750,3700],
+        "clutchLaunchStartRPM": 3000,
+        "clutchLaunchTargetRPM": 4500,
+    },
+    //v9 : noeuds du carter -> rw1_subframe_R (Outils/gen_v9.py)
+},
+"rw1_differential_R_race": {
+    "information":{
+        "authors":"Raceware, BeamNG",
+        "name":"RW1 Race LSD Rear Differential",
+        "value":1850,
+    },
+    "slotType" : "rw1_differential_R",
+    "slots2": [
+        ["name", "allowTypes", "denyTypes", "default", "description"],
+        ["rw1_halfshafts_R", ["rw1_halfshafts_R"], [], "rw1_halfshafts_R", "Rear Halfshafts"],
+        ["rw1_finaldrive_R", ["rw1_finaldrive_R"], [], "rw1_finaldrive_R_race", "Rear Final Drive", {"coreSlot":true}],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$lsdpreload_R", "range", "N/m", "Differentials", 150, 0, 250, "Pre-load Torque", "Initial locking torque between left and right wheels", {"subCategory":"Rear"}],
+        ["$lsdlockcoef_R", "range", "", "Differentials", 0.2, 0, 0.5, "Power Lock Rate", "Additional locking torque proportional to engine torque", {"minDis":0, "maxDis":100, "subCategory":"Rear"}],
+        ["$lsdlockcoefrev_R", "range", "", "Differentials", 0.1, 0, 0.5, "Coast Lock Rate", "Additional locking torque proportional to engine braking", {"minDis":0, "maxDis":100, "subCategory":"Rear"}],
+    ],
+    "powertrain" : [
+        ["type", "name", "inputName", "inputIndex"],
+        ["differential", "differential_R", "gearbox", 1, {"deformGroups":["differential_R"], "diffType":"lsd", "lsdPreload":"$lsdpreload_R", "lsdLockCoef":"$lsdlockcoef_R", "lsdRevLockCoef":"$lsdlockcoefrev_R", "uiName":"Rear Differential","defaultVirtualInertia":0.25}],
+    ],
+    "differential_R": {
+        "friction": 5.16,
+        "dynamicFriction": 0.00295,
+        "torqueLossCoef": 0.030,
+    },
+    "nodes": [
+         ["id", "posX", "posY", "posZ"],
+         {"selfCollision":false},
+         {"collision":true},
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+         {"group":"rw1_differential_R"},
+         ["rdiff", 0.0, 3.15, 0.33, {"nodeWeight":9.0}],
+         {"group":""},
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":4501000,"beamDamp":550},
+          {"beamDeform":120000,"beamStrength":"FLT_MAX"},
+          {"deformLimitExpansion":1.2},
+          {"deformGroup":"differential_R", "deformationTriggerRatio":0.001},
+          ["rdiff","tra1l"],["rdiff","tra1r"],["rdiff","tra2"],["rdiff","gb_d1l"],["rdiff","gb_d1r"],["rdiff","gb_d2l"],["rdiff","gb_d2r"],["rdiff","gb_c1l"],["rdiff","gb_c1r"],
+          {"deformGroup":"", "deformationTriggerRatio":""},
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"rw1_finaldrive_R_race": {
+    "information":{"authors":"Raceware","name":"RW1 Adjustable Final Drive","value":750,},
+    "slotType" : "rw1_finaldrive_R",
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$finaldrive_R", "range", ":1", "Differentials", 3.39, 2.0, 6.0, "Final Drive Gear Ratio", "Torque multiplication ratio", {"subCategory":"Rear", "stepDis":0.01}],
+    ],
+    "differential_R" : {"gearRatio":"$finaldrive_R",},
+},
+"rw1_halfshafts_R": {
+    "information":{"authors":"Raceware, BeamNG","name":"RW1 Rear Halfshafts","value":200,},
+    "slotType" : "rw1_halfshafts_R",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         //v3 : croquis 3D genere depuis le squelette physique (a remplacer par les vrais modeles)
+         ["rw1_sk_halfshafts", ["rw1_suspension_R", "rw1_differential_R"], [], {"deformGroup": "rw1_hide_sk_halfshafts", "deformMaterialBase": "rw1_sk_steel", "deformMaterialDamaged": "rw1_invis"}], ["rw1_sk_halfshafts_R", ["rw1_suspension_R", "rw1_differential_R"], [], {"deformGroup": "rw1_hide_sk_halfshafts_R", "deformMaterialBase": "rw1_sk_steel", "deformMaterialDamaged": "rw1_invis"}],
+         ["rw1_sk_halfshaft_boots", ["rw1_suspension_R", "rw1_differential_R"], [], {"deformGroup": "rw1_hide_sk_halfshaft_boots", "deformMaterialBase": "rw1_sk_rubber", "deformMaterialDamaged": "rw1_invis"}], ["rw1_sk_halfshaft_boots_R", ["rw1_suspension_R", "rw1_differential_R"], [], {"deformGroup": "rw1_hide_sk_halfshaft_boots_R", "deformMaterialBase": "rw1_sk_rubber", "deformMaterialDamaged": "rw1_invis"}],
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+          {"beamType":"|BOUNDED", "beamLongBound":0.2, "beamShortBound":0.2,"boundZone":0.1},
+          {"beamSpring":0,"beamDamp":0,"beamDeform":4500,"beamStrength":6000},
+          {"beamLimitSpring":5001000,"beamLimitDamp":250},
+          ["rw1r", "rdiff", {"name":"halfshaft_RR", "breakGroup":"wheel_RR", "breakGroupType":1, "deformGroup":"wheelaxleRR", "deformationTriggerRatio":0.1, "optional":true}],
+          ["rw1l", "rdiff", {"name":"halfshaft_RL", "breakGroup":"wheel_RL", "breakGroupType":1, "deformGroup":"wheelaxleRL", "deformationTriggerRatio":0.1, "optional":true}],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0, "boundZone":""},
+    ],
+    "powertrain" : [
+        ["type", "name", "inputName", "inputIndex"],
+        ["shaft", "wheelaxleRL", "differential_R", 1, {"deformGroups":["wheelaxleRL"], "connectedWheel":"RL", "breakTriggerBeam":"halfshaft_RL", "uiName":"Rear Left Halfshaft", "friction":1.65, "dynamicFriction":0.00407}],
+        ["shaft", "wheelaxleRR", "differential_R", 2, {"deformGroups":["wheelaxleRR"], "connectedWheel":"RR", "breakTriggerBeam":"halfshaft_RR", "uiName":"Rear Right Halfshaft", "friction":1.65, "dynamicFriction":0.00407}],
+    ],
+},
+}
