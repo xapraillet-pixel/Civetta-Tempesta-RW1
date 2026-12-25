@@ -1,0 +1,14 @@
+{
+  "Configuration": "Blastr Energy #77",
+  "Config Type": "Race",
+  "Description": "Customer car. Feel the rage!! LMH race configuration: 500 kW total power (V10 + MGU-K), 7-speed sequential, Dreid 18-inch centerlock wheels, Selecta endurance slicks, carbon brakes.",
+  "Drivetrain": "RWD",
+  "Fuel Type": "Gasoline",
+  "Induction Type": "NA",
+  "Transmission": "Sequential",
+  "Power": 680,
+  "Torque": 579,
+  "Value": 1218000,
+  "Population": 0,
+  "Weight": 1030
+}

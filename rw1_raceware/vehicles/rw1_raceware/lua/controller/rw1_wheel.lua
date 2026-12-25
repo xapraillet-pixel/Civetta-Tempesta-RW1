@@ -654,6 +654,7 @@ end
 local function init(jbeamData)
   electrics.values.rw1_one = 1
   S.launch = jbeamData.launchRPM or S.launch
+  S.strat = jbeamData.strat or S.strat
   C = {limitRPM = 9000, fault = {}}
   screen = nil
   if jbeamData.screen ~= false then

@@ -27,6 +27,7 @@
         ["rw1_electronics", ["rw1_electronics"], [], "rw1_electronics", "Electronics Bay"],
         ["rw1_hybrid", ["rw1_hybrid"], [], "rw1_hybrid", "Front Hybrid System"],
         ["rw1_airjacks", ["rw1_airjacks"], [], "rw1_airjacks", "On-board Air Jacks"],
+        ["rw1_aero_kit", ["rw1_aero_kit"], [], "", "Aero and Cooling Kit"],
         ["paint_design", ["paint_design"], [], "", "Paint Design"],
     ],
     "controller": [

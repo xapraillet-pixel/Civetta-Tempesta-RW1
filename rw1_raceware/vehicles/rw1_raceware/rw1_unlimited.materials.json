@@ -1,0 +1,247 @@
+{
+  "rw1_paint_1.skin.schegge": {
+    "name": "rw1_paint_1.skin.schegge",
+    "mapTo": "rw1_paint_1.skin.schegge",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "detailMap": "/vehicles/rw1_raceware/rw1_unl_camo_b.color.png",
+        "detailBaseColorMapStrength": 1,
+        "detailScale": [
+          0.125,
+          0.125
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.78,
+        "clearCoatFactor": 0
+      },
+      {
+        "baseColorMap": "/vehicles/rw1_raceware/rw1_liv_unlimited_b.color.png",
+        "diffuseMapUseUV": 1,
+        "opacityMap": "/vehicles/rw1_raceware/rw1_liv_unlimited_o.data.png",
+        "opacityMapUseUV": 1,
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5,
+        "clearCoatFactor": 0,
+        "emissive": true,
+        "emissiveFactor": [
+          1,
+          1,
+          1
+        ],
+        "emissiveIntensityNits": 120,
+        "emissiveMap": "/vehicles/rw1_raceware/rw1_liv_unlimited_e.color.png",
+        "emissiveMapUseUV": 1
+      },
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "activeLayers": 2
+  },
+  "rw1_paint_2.skin.schegge": {
+    "name": "rw1_paint_2.skin.schegge",
+    "mapTo": "rw1_paint_2.skin.schegge",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "detailMap": "/vehicles/rw1_raceware/rw1_unl_camo_b.color.png",
+        "detailBaseColorMapStrength": 1,
+        "detailScale": [
+          0.125,
+          0.125
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.78,
+        "clearCoatFactor": 0
+      },
+      {
+        "baseColorMap": "/vehicles/rw1_raceware/rw1_liv_unlimited_b.color.png",
+        "diffuseMapUseUV": 1,
+        "opacityMap": "/vehicles/rw1_raceware/rw1_liv_unlimited_o.data.png",
+        "opacityMapUseUV": 1,
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5,
+        "clearCoatFactor": 0,
+        "emissive": true,
+        "emissiveFactor": [
+          1,
+          1,
+          1
+        ],
+        "emissiveIntensityNits": 120,
+        "emissiveMap": "/vehicles/rw1_raceware/rw1_liv_unlimited_e.color.png",
+        "emissiveMapUseUV": 1
+      },
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "activeLayers": 2
+  },
+  "rw1_aero_carbon.skin.schegge": {
+    "name": "rw1_aero_carbon.skin.schegge",
+    "mapTo": "rw1_aero_carbon.skin.schegge",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "detailMap": "/vehicles/rw1_raceware/rw1_unl_camo_b.color.png",
+        "detailBaseColorMapStrength": 1,
+        "detailScale": [
+          0.125,
+          0.125
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.78,
+        "clearCoatFactor": 0
+      },
+      {
+        "baseColorMap": "/vehicles/rw1_raceware/rw1_liv_unlimited_b.color.png",
+        "diffuseMapUseUV": 1,
+        "opacityMap": "/vehicles/rw1_raceware/rw1_liv_unlimited_o.data.png",
+        "opacityMapUseUV": 1,
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5,
+        "clearCoatFactor": 0,
+        "emissive": true,
+        "emissiveFactor": [
+          1,
+          1,
+          1
+        ],
+        "emissiveIntensityNits": 120,
+        "emissiveMap": "/vehicles/rw1_raceware/rw1_liv_unlimited_e.color.png",
+        "emissiveMapUseUV": 1
+      },
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "activeLayers": 2
+  },
+  "rw1_paint_1_stk.skin.schegge": {
+    "name": "rw1_paint_1_stk.skin.schegge",
+    "mapTo": "rw1_paint_1_stk.skin.schegge",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "detailMap": "/vehicles/rw1_raceware/rw1_unl_camo_b.color.png",
+        "detailBaseColorMapStrength": 1,
+        "detailScale": [
+          0.125,
+          0.125
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.78,
+        "clearCoatFactor": 0
+      },
+      {
+        "baseColorMap": "/vehicles/rw1_raceware/rw1_liv_unlimited_b.color.png",
+        "diffuseMapUseUV": 1,
+        "opacityMap": "/vehicles/rw1_raceware/rw1_liv_unlimited_o.data.png",
+        "opacityMapUseUV": 1,
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5,
+        "clearCoatFactor": 0,
+        "emissive": true,
+        "emissiveFactor": [
+          1,
+          1,
+          1
+        ],
+        "emissiveIntensityNits": 120,
+        "emissiveMap": "/vehicles/rw1_raceware/rw1_liv_unlimited_e.color.png",
+        "emissiveMapUseUV": 1
+      },
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "activeLayers": 2
+  },
+  "rw1_aero_carbon_stk.skin.schegge": {
+    "name": "rw1_aero_carbon_stk.skin.schegge",
+    "mapTo": "rw1_aero_carbon_stk.skin.schegge",
+    "class": "Material",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "detailMap": "/vehicles/rw1_raceware/rw1_unl_camo_b.color.png",
+        "detailBaseColorMapStrength": 1,
+        "detailScale": [
+          0.125,
+          0.125
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.78,
+        "clearCoatFactor": 0
+      },
+      {
+        "baseColorMap": "/vehicles/rw1_raceware/rw1_liv_unlimited_b.color.png",
+        "diffuseMapUseUV": 1,
+        "opacityMap": "/vehicles/rw1_raceware/rw1_liv_unlimited_o.data.png",
+        "opacityMapUseUV": 1,
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5,
+        "clearCoatFactor": 0,
+        "emissive": true,
+        "emissiveFactor": [
+          1,
+          1,
+          1
+        ],
+        "emissiveIntensityNits": 120,
+        "emissiveMap": "/vehicles/rw1_raceware/rw1_liv_unlimited_e.color.png",
+        "emissiveMapUseUV": 1
+      },
+      {},
+      {}
+    ],
+    "dynamicCubemap": true,
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "activeLayers": 2
+  }
+}

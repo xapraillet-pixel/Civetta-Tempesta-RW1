@@ -1,0 +1,76 @@
+{
+//RW1 - livrees et ecran de position. Genere par Outils/livrees/livrees_mod.py, NE PAS EDITER A LA MAIN.
+//L'ecran vient avec la livree : la voiture en carbone nu n'en a pas.
+"rw1_skin_civetta": {
+    "information":{"authors":"Raceware","name":"Civetta Works (number 9)","value":18000,},
+    "slotType" : "paint_design",
+    "globalSkin" : "civetta",
+    "controller": [
+        ["fileName"],
+        ["rw1_panel", {"name":"rw1_panel"}],
+    ],
+    "rw1_panel": {"number":"9"},
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["rw1_panel_L", ["rw1_deck"]],
+        ["rw1_panel_R", ["rw1_deck"]],
+    ],
+    "glowMap": {
+        "rw1_panel": {"simpleFunction":"rw1_panel_on", "off":"rw1_panel", "on":"rw1_panel_on"},
+    },
+},
+"rw1_skin_oilex": {
+    "information":{"authors":"Raceware","name":"Oilex Racing (number 27)","value":18000,},
+    "slotType" : "paint_design",
+    "globalSkin" : "oilex",
+    "controller": [
+        ["fileName"],
+        ["rw1_panel", {"name":"rw1_panel"}],
+    ],
+    "rw1_panel": {"number":"27"},
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["rw1_panel_L", ["rw1_deck"]],
+        ["rw1_panel_R", ["rw1_deck"]],
+    ],
+    "glowMap": {
+        "rw1_panel": {"simpleFunction":"rw1_panel_on", "off":"rw1_panel", "on":"rw1_panel_on"},
+    },
+},
+"rw1_skin_blastr": {
+    "information":{"authors":"Raceware","name":"Blastr Energy (number 77)","value":18000,},
+    "slotType" : "paint_design",
+    "globalSkin" : "blastr",
+    "controller": [
+        ["fileName"],
+        ["rw1_panel", {"name":"rw1_panel"}],
+    ],
+    "rw1_panel": {"number":"77"},
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["rw1_panel_L", ["rw1_deck"]],
+        ["rw1_panel_R", ["rw1_deck"]],
+    ],
+    "glowMap": {
+        "rw1_panel": {"simpleFunction":"rw1_panel_on", "off":"rw1_panel", "on":"rw1_panel_on"},
+    },
+},
+"rw1_skin_raceware": {
+    "information":{"authors":"Raceware","name":"Raceware Racing (number 10)","value":18000,},
+    "slotType" : "paint_design",
+    "globalSkin" : "raceware",
+    "controller": [
+        ["fileName"],
+        ["rw1_panel", {"name":"rw1_panel"}],
+    ],
+    "rw1_panel": {"number":"10"},
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["rw1_panel_L", ["rw1_deck"]],
+        ["rw1_panel_R", ["rw1_deck"]],
+    ],
+    "glowMap": {
+        "rw1_panel": {"simpleFunction":"rw1_panel_on", "off":"rw1_panel", "on":"rw1_panel_on"},
+    },
+},
+}

@@ -14,5 +14,7 @@ In short (the legal text prevails):
 NOT COVERED BY THIS LICENCE
 Some content comes from BeamNG.drive (Civetta Scintilla) and remains the property of BeamNG GmbH:
 - engine block, cylinder heads and part of the intake (3D models and textures);
-- parts of the engine and gearbox JBeam.
+- parts of the engine and gearbox JBeam;
+- V10 engine sounds;
+- brand names and logos on the liveries (Civetta, Oilex, Blastr and the other sponsors from the game).
 Names and trademarks belong to their respective owners.

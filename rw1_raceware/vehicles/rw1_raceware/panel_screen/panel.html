@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- RW1 position panel: 64 x 34 LEDs. Fed by lua/controller/rw1_panel.lua through update(data). -->
+<html><head><meta charset="utf-8"><title>RW1 position panel</title>
+<style>html,body{margin:0;width:384px;height:204px;overflow:hidden;background:#000}canvas{display:block}</style></head>
+<body><canvas id="led" width="384" height="204"></canvas>
+<script>
+var W = 64, H = 34, S = 6, out = document.getElementById("led").getContext("2d");
+var buf = document.createElement("canvas"); buf.width = W; buf.height = H;
+var g = buf.getContext("2d", {willReadFrequently: true}), last = "";
+function text(t, size, x, y, w) { g.font = "bold " + size + "px Arial, sans-serif"; g.fillText(t, x, y, w); return Math.min(g.measureText(t).width, w || 999); }
+function centre(t, size, y) { g.font = "bold " + size + "px Arial, sans-serif"; var w = Math.min(g.measureText(t).width, 62); g.fillText(t, (W - w) / 2, y, 62); }
+var RED = [255, 40, 20], AMBER = [255, 150, 0], GREEN = [40, 255, 90], WHITE = [235, 235, 235];
+function update(d) {
+  var key = JSON.stringify(d); if (key === last) return; last = key;
+  g.clearRect(0, 0, W, H); g.fillStyle = "#fff"; g.textBaseline = "alphabetic";
+  var c = RED;
+  if (d.big) {                                   // position: big number, suffix, cars in the race
+    g.font = "bold 40px Arial, sans-serif"; var n = g.measureText(d.big).width; n = Math.min(n, 42);
+    g.font = "bold 14px Arial, sans-serif"; var s = g.measureText(d.small).width, x = (W - n - s - 2) / 2;
+    text(d.big, 40, x, 32, 42); text(d.small, 14, x + n + 2, 14);
+  } else { centre(d.top, 13, 13); centre(d.low, 19, 31); }
+  if (d.color === "amber") c = AMBER; else if (d.color === "green") c = GREEN; else if (d.color === "white") c = WHITE;
+  var p = g.getImageData(0, 0, W, H).data; out.fillStyle = "#000"; out.fillRect(0, 0, W * S, H * S);
+  for (var y = 0; y < H; y++) for (var q = 0; q < W; q++) {
+    var on = p[(y * W + q) * 4 + 3] > 110; out.fillStyle = on ? "rgb(" + c + ")" : "#0b0b0b";
+    out.beginPath(); out.arc(q * S + S / 2, y * S + S / 2, S * .42, 0, 7); out.fill();
+  }
+}
+</script></body></html>

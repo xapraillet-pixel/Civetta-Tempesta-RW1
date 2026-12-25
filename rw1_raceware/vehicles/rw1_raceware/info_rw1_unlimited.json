@@ -1,0 +1,14 @@
+{
+  "Configuration": "Unlimited",
+  "Config Type": "Custom",
+  "Description": "The race car without the rulebook: 835 kW total (V10 without its power cap, 615 kW, + 220 kW front motor), all-wheel drive from standstill, +50% downforce, soft slicks, Schegge prototype camouflage.",
+  "Drivetrain": "AWD",
+  "Fuel Type": "Gasoline",
+  "Induction Type": "NA",
+  "Transmission": "Sequential",
+  "Power": 1135,
+  "Torque": 651,
+  "Value": 1500000,
+  "Population": 0,
+  "Weight": 1030
+}

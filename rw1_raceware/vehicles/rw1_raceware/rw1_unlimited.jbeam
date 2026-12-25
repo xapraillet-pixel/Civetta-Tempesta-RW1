@@ -1,0 +1,107 @@
+{
+//RW1 UNLIMITED - genere par Outils/unlimited.py, NE PAS EDITER A LA MAIN. Aucun reglement : ni plafond de puissance, ni vitesse mini pour l'electrique, ni appui limite.
+//Total 835 kW (1135 ch) : V10 615 kW a 9500 tr/min + 220 kW a l'avant. Memes pieces que la Race sans les brides : V10 de base jusqu'a son regime maxi, meme MGU-K +10 %, meme batterie.
+"rw1_engine_ecu_unlimited": {
+    "information":{"authors":"Raceware","name":"RW1 Unlimited ECU (615 kW, 9,500 rpm)","value":3900,},
+    "slotType" : "rw1_engine_ecu",
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$revLimiterRPM", "range", "rpm", "Engine", 9500, 4500, 9500, "RPM Limit", "RPM where the rev limiter prevents further revving", {"stepDis":50}],
+    ],
+    "controller": [
+        ["fileName"],
+        ["rw1_ecu", {"name":"rw1_ecu"}],
+    ],
+    //plafond au-dessus de la puissance reelle, meme avec la cartographie RACE (97 %)
+    "rw1_ecu": {"engineName":"mainEngine", "totalPowerKW":890},
+    "mainEngine":{
+        "electricsThrottleName":"rw1_throttle",
+        "revLimiterRPM":"$revLimiterRPM",
+        "revLimiterType":"soft",
+        "revLimiterSmoothOvershootRPM":150,
+    },
+    "vehicleController": {
+        "highShiftUpRPM":"$=$revLimiterRPM-200",
+    },
+},
+//hybride AV : 220 kW, batterie de la Race (1,6 kWh, soit 26 s a fond), quatre roues motrices des l'arret
+"rw1_artiglio_unlimited": {
+    "information":{"authors":"Raceware","name":"Artiglio Unlimited (220 kW front motor)","value":60000,},
+    "slotType" : "rw1_artiglio",
+    "controller": [
+        ["fileName"],
+        ["rw1_artiglio", {"name":"rw1_artiglio"}],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$art_level", "range", "", "Hybrid", 2, 0, 4, "Artiglio Level", "Dynamic braking: 0 is off (fixed brake balance), 4 is the strongest", {"stepDis":1}],
+        ["$art_speed", "range", "km/h", "Hybrid", 0, 0, 250, "Deployment Speed", "Minimum speed for front deployment: 0 is all-wheel drive from standstill", {"stepDis":5}],
+    ],
+    "rw1_artiglio": {"wheelRadius":0.355, "motorTorque":210.1, "ratio":9.4, "maxPower":220000, "level":"$art_level", "deploySpeed":"$art_speed", "deployFrom":0.02},
+    "rw1_mguF": {
+        "torque":[["rpm", "torque"], [0, 210.1], [500, 210.1], [1000, 210.1], [2500, 210.1], [4000, 210.1], [5500, 210.1], [7000, 210.1], [8500, 210.1], [10000, 210.1], [11000, 191.0], [12500, 168.1], [14000, 150.1], [15500, 135.5], [17000, 123.6], [18500, 113.6], [20000, 105.0], [21500, 97.7], [23000, 91.3], [24500, 85.7], [25000, 84.0]],
+        "regenTorqueCurve":[["rpm", "torque"], [0, 0.0], [500, 210.1], [1000, 210.1], [2500, 210.1], [4000, 210.1], [5500, 210.1], [7000, 210.1], [8500, 210.1], [10000, 210.1], [11000, 191.0], [12500, 168.1], [14000, 150.1], [15500, 135.5], [17000, 123.6], [18500, 113.6], [20000, 105.0], [21500, 97.7], [23000, 91.3], [24500, 85.7], [25000, 84.0]],
+    },
+},
+//appui : les 38 triangles porteurs de la voiture en double, sans contact. +50 % d'appui, meme equilibre. Radiateurs plus gros pour le V10.
+"rw1_aero_kit_unlimited": {
+    "information":{"authors":"Raceware","name":"Unlimited Aero and Cooling (+50% downforce)","value":180000,},
+    "slotType" : "rw1_aero_kit",
+    "mainEngine":{"$*radiatorEffectiveness":1.4, "$*oilRadiatorEffectiveness":1.4},
+    //strategie hybride au depart : 4 = QUALI, toute la puissance (rw1_wheel.lua)
+    "rw1_wheel": {"strat":4},
+    "triangles": [
+        ["id1:", "id2:", "id3:"],
+        {"triangleType":"NONCOLLIDABLE"},{"groundModel":"plastic"},
+        {"group":"rw1_nose"},{"breakGroup":""},{"dragCoef":6.6},{"liftCoef":64.5},{"stallAngle":0.7},
+        ["bfb0","bfb1l","bfc1l"],
+        ["bfb0","bfc1l","bfc0"],
+        ["bfb1l","bfb2l","bfc2l"],
+        ["bfb1l","bfc2l","bfc1l"],
+        ["bfb1r","bfb0","bfc1r"],
+        ["bfc1r","bfb0","bfc0"],
+        ["bfb2r","bfb1r","bfc2r"],
+        ["bfc2r","bfb1r","bfc1r"],
+        {"group":"rw1_deck"},{"breakGroup":""},{"dragCoef":1.2},{"liftCoef":30.0},{"stallAngle":0.5},
+        ["bdm01","bda0","bdm04"],
+        ["bdb0","bdm01","bdm10"],
+        ["bdm10","bdm04","bdh0"],
+        ["bdm10","bdm01","bdm04"],
+        ["bdm08","bdb0","bdm10"],
+        ["bdc0","bdm08","bdm16"],
+        ["bdm16","bdm10","bdh0"],
+        ["bdm16","bdm08","bdm10"],
+        ["bdm20","bdc0","bdm16"],
+        ["bdd0","bdm20","bdm23"],
+        ["bdm23","bdm16","bdh0"],
+        ["bdm23","bdm20","bdm16"],
+        {"group":"rw1_rfloor"},{"breakGroup":""},{"dragCoef":4.8},{"liftCoef":60.0},{"stallAngle":0.45},
+        ["bgc1l","bgc0","bgd1l"],
+        ["bgd1l","bgc0","bgd0"],
+        ["bgf2l","bgc1l","bgd1l"],
+        ["bgd2l","bgf2l","bgd1l"],
+        ["bgc0","bgc1r","bgd1r"],
+        ["bgc0","bgd1r","bgd0"],
+        ["bgc1r","bgf2r","bgd1r"],
+        ["bgf2r","bgd2r","bgd1r"],
+        {"group":"rw1_wing"},{"breakGroup":""},{"dragCoef":10.8},{"liftCoef":50.0},{"stallAngle":0.4},
+        ["bwa0","bwa1l","bwb1l"],
+        ["bwa0","bwb1l","bwb0"],
+        ["bwa1l","bwa2l","bwb2l"],
+        ["bwa1l","bwb2l","bwb1l"],
+        ["bwa1r","bwa0","bwb1r"],
+        ["bwb1r","bwa0","bwb0"],
+        ["bwa2r","bwa1r","bwb2r"],
+        ["bwb2r","bwa1r","bwb1r"],
+        {"group":"rw1_wing"},{"breakGroup":""},{"dragCoef":0.8},{"liftCoef":30.0},{"stallAngle":0.5},
+        ["bwd2l","bwc2l","bwe2l"],
+        ["bwc2r","bwd2r","bwe2r"],
+        {"group":""},{"breakGroup":""},{"triangleType":"NORMALTYPE"},{"dragCoef":100},{"liftCoef":""},{"stallAngle":0.58},{"groundModel":"metal"},
+    ],
+},
+"rw1_skin_schegge": {
+    "information":{"authors":"Raceware","name":"Schegge Prototype Camouflage (number 9)","value":9000,},
+    "slotType" : "paint_design",
+    "globalSkin" : "schegge",
+},
+}

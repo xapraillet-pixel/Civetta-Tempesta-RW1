@@ -11,7 +11,7 @@ local RULES = {
   {need = {"rw1_ail_L"}, drop = WING, delay = 0.35},
   {need = {"rw1_ail_R"}, drop = WING, delay = 0.35},
   {need = {"rw1_crashbox_R"}, drop = WING, delay = 0.15},
-  {need = {"rw1_cap_L", "rw1_cap_R"}, drop = WING, delay = 0.25},
+  {need = {"rw1_cap_L", "rw1_cap_R", "rw1_cap_L_C", "rw1_cap_R_C"}, drop = WING, delay = 0.25},
   {need = {"rw1_oilcooler_mount"}, drop = {"rw1_oilcooler_hoses"}, delay = 0.5}
 }
 -- v67 : un bras tient a la caisse et a la roue. Roue arrachee, il s'etirait en ruban : au-dela de GAP metres de trop, il disparait. {groupe, noeud, noeud}

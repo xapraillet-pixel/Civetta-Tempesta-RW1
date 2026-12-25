@@ -6,7 +6,7 @@
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
         ["rw1_clips_B", ["rw1_gearbox"]],
-        ["rw1_clips_C", ["rw1_cell"]], ["rw1_clips_C_2", ["rw1_pod_L"]], ["rw1_clips_C_3", ["rw1_pod_R"]], ["rw1_clips_C_4", ["rw1_nose_L"]], ["rw1_clips_C_5", ["rw1_nose_C"]], ["rw1_clips_C_6", ["rw1_nose_R"]],
+        ["rw1_clips_C", ["rw1_cell"]],
         ["rw1_clips_D", ["rw1_door_L"]],
         ["rw1_clips_E", ["rw1_engine"]],
     ],

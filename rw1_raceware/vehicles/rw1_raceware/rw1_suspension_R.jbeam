@@ -83,7 +83,7 @@
     "beams": [
         ["id1:", "id2:"],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
-        {"beamSpring":8501000, "beamDamp":100, "beamDeform":250000, "beamStrength":"FLT_MAX"},
+        {"beamSpring":8501000, "beamDamp":100, "beamDeform":115000, "beamStrength":"FLT_MAX"},
         {"deformLimitExpansion":1.2},
         //porte-moyeu,
         ["rl_lbj", "rl_ubj"],
@@ -99,7 +99,7 @@
         ["rr_upx", "rr_ubj"],
         ["rr_upx", "rr_toeo"],
         //fixation de la roue (casse = roue arrachee),
-        {"beamStrength":425000},
+        {"beamDeform":85000, "beamStrength":425000},
         {"optional":true},
         {"breakGroup":"wheel_RL"},
         ["rw1l", "rl_upx", {"name":"axle_RL"}],

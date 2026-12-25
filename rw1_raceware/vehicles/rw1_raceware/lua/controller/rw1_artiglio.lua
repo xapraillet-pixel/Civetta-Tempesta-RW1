@@ -47,7 +47,7 @@ local function mix(c, v, brake, throttle, steer, soc, liftState, cap)
   end
   local deploy = 0
   if brake <= 0.01 and soc > 0.06 then
-    deploy = c.deployLevel * ramp(throttle, 0.6, 0.95) * ramp(kmh, c.deploySpeed, c.deploySpeed + 10)
+    deploy = c.deployLevel * ramp(throttle, c.deployFrom or 0.6, 0.95) * (c.deploySpeed <= 0 and 1 or ramp(kmh, c.deploySpeed, c.deploySpeed + 10))
   end
   return regen, friction, deploy, migration
 end
@@ -101,7 +101,7 @@ local function updateGFX(dt)
   -- formation, disques froids : freinage par les disques seuls (batterie annoncee pleine au calcul). Le lever de pied recharge toujours.
   local steer = e.steering_input or 0
   local regen, friction, deploy, release_ = mix(cfg, v, brake * bias.front, throttle, steer, auto.discs and brake > 0.01 and 1 or soc, lift, cap)
-  if auto.noDeploy then deploy = 0 end
+  if auto.noDeploy or (e.gearIndex or 0) < 1 then deploy = 0 end          -- jamais au point mort ni en marche arriere
   -- recharge en roulant (STRAT 1 CHARGE ou tour de formation) : le MGU-K freine un peu l'avant pendant que le V10 tire. Rien a fond, ni volant braque, ni au stand.
   local charge, chargeTo = auto.charge or cfg.charge, auto.chargeTo or 0.9
   if charge > 0 and brake <= 0.01 and throttle > 0.05 and regen <= 0 and (e.rw1_pit or 0) < 1 then
@@ -194,6 +194,7 @@ local function init(jbeamData)
   cfg.charge = 0
   setLevel(jbeamData.level or 2)
   cfg.deploySpeed = jbeamData.deploySpeed or 190
+  cfg.deployFrom = jbeamData.deployFrom or 0.6              -- part de gaz a partir de laquelle le MGU-K pousse
   cfg.pitDeploy = jbeamData.pitDeploy or 0.4
   cfg.limpDeploy = jbeamData.limpDeploy or 0.5             -- part du couple moteur pour rentrer au stand
   cfg.deployLevel = jbeamData.deployLevel or 1
