@@ -730,12 +730,12 @@
     ],
 },
 "rw1_hub_F_5": {
-    "information":{"authors":"Raceware","name":"RW1 Front 5-Lug Wheel Hubs","value":900,},
+    "information":{"authors":"Raceware","name":"RW1 Front Centerlock Wheel Hubs","value":900,},
     "slotType" : "rw1_hub_F",
     "slots2": [
         ["name", "allowTypes", "denyTypes", "default", "description"],
         ["rw1_brake_F", ["rw1_brake_F"], [], "rw1_brake_F_carbon", "Front Brakes", {"coreSlot":true}],
-        ["wheel_F_5", ["wheel_F_5"], [], "rw1_wheel_dreid_18x125_F", "Front Wheels", {"nodeOffset":{"x":"$=$trackoffset_F+0.3450", "y":0.0000, "z":0.3200}}],
+        ["wheel_F_centerlug", ["wheel_F_centerlug"], [], "rw1_wheel_dreid_18x125_F", "Front Wheels", {"nodeOffset":{"x":"$=$trackoffset_F+0.3450", "y":0.0000, "z":0.3200}}],
         ["rw1_wheeldata_F", ["rw1_wheeldata_F"], [], "rw1_wheeldata_F", "Front Spindles", {"coreSlot":true}],
     ],
 },

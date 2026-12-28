@@ -219,6 +219,7 @@ end
 local steps = {
   battery = function()
     if (electrics.values.rw1_lv_soc or 1) < 0.1 then abort() electrics.setIgnitionLevel(0) say("12 V battery too low to crank: use GARAGE WARM-UP", 5) return end
+    if push and pressure >= cfg.startPressure then goto_("oil") return end      -- voiture lancee, pompes deja en pression
     if seqTime == 0 then set("battery", true); say("Battery ON") end
     if seqTime > cfg.stepTime then goto_("water") end
   end,
@@ -302,6 +303,7 @@ local function updateElectric(dt)
   -- quelques metres plus loin (ou limiteur PIT enleve en roulant) : le V10 part tout seul
   local v = max(e.airspeed or 0, 0)
   if electric then rolled = rolled + v * dt end
+  if electric and not limp and v > 1 then set("water", true, true); set("fuel", true, true) end      -- v83 : pompes lancees en roulant, le V10 part sans attendre (comme la Porsche 963)
   local leaving = not limp and (electric and rolled >= cfg.electricDistance and v >= cfg.pushSpeed or v > 1 and was and not electric and sw.battery and not sw.ign and not seq and not locked and (e.rw1_pit or 0) <= 0)
   if leaving and (e.gearIndex or 0) >= 0 and not engine.isDisabled and (engine.remainingFuelRatio or 1) > 0 and (e.rw1_lv_soc or 1) >= 0.1 then
     push = v >= cfg.pushSpeed and (e.gearIndex or 0) >= 1 and 0 or nil      -- trop lent : demarreur

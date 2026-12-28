@@ -22,23 +22,36 @@ The Unlimited uses the same engine, front motor and battery as the race car, wit
 ## Install
 
 1. Close BeamNG.drive.
-2. On this page, click **Code**, then **Download ZIP**, and extract the file.
+2. Download `civetta_tempesta_rw1.zip` from the [Releases page](https://github.com/xapraillet-pixel/Civetta-Tempesta-RW1/releases/latest). **Do not extract it.**
 3. Press **Windows + R**, paste this path and press Enter:
 
    ```
    %LOCALAPPDATA%\BeamNG\BeamNG.drive\current\mods
    ```
 
-4. Open the `unpacked` folder. If it does not exist, create it.
-5. Copy the `rw1_raceware` folder from the download into `unpacked`.
+4. Copy the ZIP file into that `mods` folder, not into `unpacked`.
+5. Start the game and pick **RW1 Hypercar LMH** (brand: Raceware) in the vehicle selector.
 
-You should end up with `mods\unpacked\rw1_raceware\vehicles\rw1_raceware`.
+**To update:** replace the old ZIP file. If you installed an older version in `mods\unpacked`, delete its `rw1_raceware` folder first.
 
-6. Start the game and pick **RW1 Hypercar LMH** (brand: Raceware) in the vehicle selector.
+**To remove the mod:** delete the ZIP file.
 
-**To update:** delete the old `rw1_raceware` folder first, then copy the new one.
+The green **Code > Download ZIP** button gives you the source files. The game cannot load that ZIP as it is.
 
-**To remove the mod:** delete the `rw1_raceware` folder.
+### It does not work?
+
+- **The car is not in the list:** the files are one folder too deep, or you used the ZIP from the Code button. Use the one from the Releases page.
+- **"Main slot not found", or the car does not load:** the game cannot see part of the files. Close the game, delete every copy of the mod and install the ZIP again.
+- **The car pulls to one side with a controller:** turn off steering mods such as Advanced Steering.
+
+## What is new in v84
+
+- Electric pit exit with full front motor torque, and the V10 restarts sooner.
+- The nose no longer comes off whole in a 50 km/h wall hit. It stays on and crumples. The rear floor holds better too.
+- Cameras point straight ahead, and the car spawns straight.
+- One ZIP file to install.
+
+These changes were checked in simulation, not in the game yet.
 
 ## First start
 

@@ -113,7 +113,11 @@ local function updateGFX(dt)
   -- voie des stands (art. 5.3.2.3) : le moteur electrique peut faire partir la voiture, roues AV limitees a 60 km/h meme en l'air
   if (e.rw1_pit or 0) > 0 and brake <= 0.01 and soc > 0.03 and (e.gearIndex or 0) >= 0 then
     local wheelKmh = abs(motor.outputAV1 or 0) / cfg.ratio * cfg.wheelRadius * 3.6
-    deploy = cfg.pitDeploy * throttle * (1 - ramp(wheelKmh, 50, 60))
+    if (e.rw1_airjack or 0) > 0 then
+      deploy = 0.4 * throttle * (1 - ramp(wheelKmh, 50, 60))           -- roues en l'air : poussee douce, sinon elles oscillent autour de la limite
+    else
+      deploy = cfg.pitDeploy * throttle * (1 - ramp(wheelKmh, 54, 60)) -- v83 : plein couple (0,4 avant : 9 s pour atteindre 50 km/h)
+    end
   end
   -- V10 hors service (art. 5.3.2) : le moteur electrique ramene la voiture au stand, vitesse limitee
   if (e.rw1_limp or 0) > 0 and (e.rw1_electric or 0) > 0 then
@@ -195,7 +199,7 @@ local function init(jbeamData)
   setLevel(jbeamData.level or 2)
   cfg.deploySpeed = jbeamData.deploySpeed or 190
   cfg.deployFrom = jbeamData.deployFrom or 0.6              -- part de gaz a partir de laquelle le MGU-K pousse
-  cfg.pitDeploy = jbeamData.pitDeploy or 0.4
+  cfg.pitDeploy = jbeamData.pitDeploy or 1
   cfg.limpDeploy = jbeamData.limpDeploy or 0.5             -- part du couple moteur pour rentrer au stand
   cfg.deployLevel = jbeamData.deployLevel or 1
   cfg.socFloor = 0

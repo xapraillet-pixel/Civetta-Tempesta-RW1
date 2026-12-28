@@ -2,7 +2,7 @@
 {
 "rw1_wheel_dreid_18x125_F": {
     "information":{"authors":"Raceware","name":"Dreid Endurance Centerlock 18x12.5 Front Wheels","value":3200},
-    "slotType" : "wheel_F_5",
+    "slotType" : "wheel_F_centerlug",
     "slots": [
         ["type", "default", "description"],
         ["tire_F_rw1_18x125","tire_F_29_71_18_selecta_medium", "Front Tires"],
@@ -425,7 +425,7 @@
 },
 "rw1_wheel_dreid_18x14_R": {
     "information":{"authors":"Raceware","name":"Dreid Endurance Centerlock 18x14 Rear Wheels","value":3200},
-    "slotType" : "wheel_R_5",
+    "slotType" : "wheel_R_centerlug",
     "slots": [
         ["type", "default", "description"],
         ["tire_R_rw1_18x14","tire_R_34_71_18_selecta_medium", "Rear Tires"],

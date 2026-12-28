@@ -371,12 +371,12 @@
     "slotType" : "rw1_swaybar_R",
 },
 "rw1_hub_R_5": {
-    "information":{"authors":"Raceware","name":"RW1 Rear 5-Lug Wheel Hubs","value":900,},
+    "information":{"authors":"Raceware","name":"RW1 Rear Centerlock Wheel Hubs","value":900,},
     "slotType" : "rw1_hub_R",
     "slots2": [
         ["name", "allowTypes", "denyTypes", "default", "description"],
         ["rw1_brake_R", ["rw1_brake_R"], [], "rw1_brake_R_carbon", "Rear Brakes", {"coreSlot":true}],
-        ["wheel_R_5", ["wheel_R_5"], [], "rw1_wheel_dreid_18x14_R", "Rear Wheels", {"nodeOffset":{"x":"$=$trackoffset_R+0.3350", "y":3.15, "z":0.316}}],
+        ["wheel_R_centerlug", ["wheel_R_centerlug"], [], "rw1_wheel_dreid_18x14_R", "Rear Wheels", {"nodeOffset":{"x":"$=$trackoffset_R+0.3350", "y":3.15, "z":0.316}}],
         ["rw1_wheeldata_R", ["rw1_wheeldata_R"], [], "rw1_wheeldata_R", "Rear Spindles", {"coreSlot":true}],
     ],
 },

@@ -35,17 +35,25 @@
         ["vehicleController", {}],
     ],
     //v3 : convention officielle BeamNG (comme la Bolide) : vrais noeuds du plancher de la cellule.
-    //ref = plancher droit station a, back = juste derriere (station b), left = en face a gauche, up = petit noeud juste au-dessus.
+    //v82 : ref = milieu du plancher station a, back = juste derriere (station b), left = bord gauche, up = petit noeud juste au-dessus. ref et back DOIVENT avoir le meme x : c'est la direction des cameras.
     //leftCorner / rightCorner = coins avant (provisoire : avant de la cellule, a deplacer sur le nez avec la carrosserie).
     "refNodes": [
         ["ref:", "back:", "left:", "up:", "leftCorner:", "rightCorner:"],
-        ["aR", "bR", "aL", "rw1_refup", "fL", "fR"],
+        ["ac", "bc", "aL", "rw1_refup", "fL", "fR"],
     ],
+    //v82 : cible au milieu de la voiture (y 1,45), hauteur et recul repris de la Scintilla, 40 cm de plus car la RW1 est plus longue
+    "cameraChase":{
+        "distance":5.2,
+        "distanceMin":2,
+        "defaultRotation":{"x":0,"y":-12,"z":0},
+        "offset":{"x":0, "y":0.9, "z":1.25},
+        "fov":65,
+    },
     "cameraExternal":{
-        "distance":7.5,
-        "distanceMin":1.8,
-        "offset":{"x":0, "y":0.3, "z":0.9},
-        "fov":55,
+        "distance":5.2,
+        "distanceMin":2,
+        "offset":{"x":0, "y":1.15, "z":0.40},
+        "fov":65,
     },
     //v18 : bande pare-soleil CIVETTA (autocollant, Outils/etiquettes.py)
     "flexbodies": [
@@ -68,7 +76,7 @@
          {"collision":false},
          {"group":""},
          {"nodeWeight":1.0},
-         ["rw1_refup", -0.40, 0.50, 0.42],
+         ["rw1_refup", 0, 0.30, 0.42],
     ],
     "beams": [
           ["id1:", "id2:"],
@@ -76,7 +84,7 @@
           {"beamSpring":501000,"beamDamp":100},
           {"beamDeform":60000,"beamStrength":"FLT_MAX"},
           //noeud "up" des reperes, tenu sur 6 noeuds de la cellule (comme ref1r de la Bolide)
-          ["rw1_refup","aR"],["rw1_refup","aL"],["rw1_refup","bR"],["rw1_refup","asR"],["rw1_refup","fR"],["rw1_refup","bsR"],
+          ["rw1_refup","ac"],["rw1_refup","aL"],["rw1_refup","aR"],["rw1_refup","bL"],["rw1_refup","bR"],["rw1_refup","asL"],["rw1_refup","asR"],
           {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
     ],
 },

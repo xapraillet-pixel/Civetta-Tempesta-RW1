@@ -263,6 +263,12 @@
           ["exh1l", "exb1l"],
           ["exh1l", "exb2l"],
           {"deformGroup":""},{"deformLimitExpansion":""},
+        //v82 : amort_ballottement.py (amortisseurs purs, lachent avec les attaches)
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+        {"beamSpring":1000, "dampCutoffHz":150, "beamDeform":"FLT_MAX", "beamStrength":12000, "deformGroup":"", "breakGroupType":1},
+        ["exh1r","gb_b2l", {"beamDamp":75, "breakGroup":"rw1_exhaust_hanger_R"}],
+        ["exh1l","gb_b2r", {"beamDamp":75, "breakGroup":"rw1_exhaust_hanger_L"}],
+        {"breakGroup":"", "breakGroupType":0, "dampCutoffHz":""},
     ],
     "triangles": [
         ["id1:", "id2:", "id3:"],
